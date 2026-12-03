@@ -1,0 +1,4 @@
+﻿perfil,nome,tipo,saldo_inicial,descricao
+INV-001,Luna Martins,Aportadora mensal,5000.0,Investe um valor todos os meses para construir patrimônio.
+INV-002,Theo Almeida,Investidor de longo prazo,9000.0,Mantém a posição durante o período sem aportes ou resgates.
+INV-003,Maya Costa,Resgate parcial,7500.0,Faz resgates pontuais para usar parte do dinheiro investido.
