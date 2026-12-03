@@ -6,10 +6,10 @@ const prices=[10,10.35,10.10,10.65,10.30,10.85,10.55,10.20,10.70,11.05,10.80,11.
 const profiles=[{id:"aporta",name:"Quem investe todo mês",kind:"APORTES MENSAIS",desc:"Adiciona dinheiro com frequência e acompanha as oscilações.",tag:"Aporte recorrente",symbol:"＋",start:100},{id:"mantem",name:"Quem mantém a posição",kind:"SEM MOVIMENTAÇÕES",desc:"Mantém a mesma quantidade de cotas durante o período.",tag:"Longo prazo",symbol:"＝",start:100},{id:"resgata",name:"Quem faz resgates",kind:"RESGATES PARCIAIS",desc:"Retira parte do investimento em alguns meses.",tag:"Retirada parcial",symbol:"−",start:100}];
 const aportes=[250,200,200,200,200,200,500,200,200,200,200,200],resgates=[0,0,0,120,0,0,0,120,0,0,120,0];let data=[];
 let selected="aporta",cache={};
-function calc(p){let qty=p.start,opening=qty*prices[0]*fx[0],prevPrice=prices[0],prevFx=fx[0],rows=[];
+function calc(p){let qty=p.start,opening=qty*prices[0]*fx[0],prevPrice=prices[0],prevFx=fx[0],rows=[],cumulativeFees=0;
 for(let i=0;i<12;i++){const items=data.filter(x=>x.profile===p.id&&x.date.startsWith(periods[i])),start=opening,qtyBefore=qty;let a=0,r=0,fees=0,ids=[];
 for(const x of items){ids.push(x.id);if(x.type==="aporte"){a+=x.qty*x.price*x.rate;qty+=x.qty;}else if(x.type==="resgate"){r+=x.qty*x.price*x.rate;qty-=x.qty;}else if(x.type==="tarifa")fees+=x.fee;}
-const asset=qtyBefore*(prices[i]-prevPrice)*prevFx,currency=qtyBefore*prices[i]*(fx[i]-prevFx),end=qty*prices[i]*fx[i]-fees,expected=start+a-r+asset+currency-fees;
+const asset=qtyBefore*(prices[i]-prevPrice)*prevFx,currency=qtyBefore*prices[i]*(fx[i]-prevFx);cumulativeFees+=fees;const end=qty*prices[i]*fx[i]-cumulativeFees,expected=start+a-r+asset+currency-fees;
 rows.push({month:labels[i],start,a,r,asset,currency,fees,end,ids,diff:end-expected});opening=end;prevPrice=prices[i];prevFx=fx[i];}
 return rows;}
 function render(){const p=profiles.find(x=>x.id===selected),rows=cache[selected]=calc(p),sum=k=>rows.reduce((s,r)=>s+r[k],0),total=sum("asset")+sum("currency");
