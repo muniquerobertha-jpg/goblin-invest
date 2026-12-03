@@ -1,0 +1,839 @@
+{
+  "currency": "BRL",
+  "asset_currency": "USD",
+  "period": "2025-12 a 2026-11",
+  "convention": "Movimentações realizadas no fechamento de cada mês. O efeito do ativo é calculado primeiro ao câmbio do mês anterior; em seguida, o efeito cambial é aplicado sobre a posição final em USD. Taxas são debitadas no mês da ocorrência.",
+  "investors": [
+    {
+      "id": "INV-001",
+      "name": "Luna Martins",
+      "kind": "Aportadora mensal",
+      "description": "Investe um valor todos os meses para construir patrimônio.",
+      "opening_balance": 5000.0,
+      "monthly": [
+        {
+          "month": "2025-12",
+          "label": "Dez/25",
+          "opening": 5000.0,
+          "contributions": 250,
+          "withdrawals": 0,
+          "asset_effect": 0.0,
+          "fx_effect": 0.0,
+          "fees": 1.5,
+          "market_result": 0.0,
+          "net_result": -1.5,
+          "closing": 5248.5,
+          "units_open": 100,
+          "units_close": 105.0,
+          "price": 10.0,
+          "fx": 5.0,
+          "evidence": [
+            "INV-001-2025-12-AP",
+            "INV-001-2025-12-TX"
+          ]
+        },
+        {
+          "month": "2026-01",
+          "label": "Jan/26",
+          "opening": 5248.5,
+          "contributions": 250,
+          "withdrawals": 0,
+          "asset_effect": 105.0,
+          "fx_effect": -21.42,
+          "fees": 1.5,
+          "market_result": 83.58,
+          "net_result": 82.08,
+          "closing": 5580.58,
+          "units_open": 105.0,
+          "units_close": 109.92164737,
+          "price": 10.2,
+          "fx": 4.98,
+          "evidence": [
+            "INV-001-2026-01-AP",
+            "INV-001-2026-01-TX"
+          ]
+        },
+        {
+          "month": "2026-02",
+          "label": "Fev/26",
+          "opening": 5580.58,
+          "contributions": 300,
+          "withdrawals": 0,
+          "asset_effect": -82.11,
+          "fx_effect": 44.19,
+          "fees": 1.75,
+          "market_result": -37.92,
+          "net_result": -39.67,
+          "closing": 5840.91,
+          "units_open": 109.92164737,
+          "units_close": 115.86801117,
+          "price": 10.05,
+          "fx": 5.02,
+          "evidence": [
+            "INV-001-2026-02-AP",
+            "INV-001-2026-02-TX"
+          ]
+        },
+        {
+          "month": "2026-03",
+          "label": "Mar/26",
+          "opening": 5840.91,
+          "contributions": 250,
+          "withdrawals": 0,
+          "asset_effect": 203.58,
+          "fx_effect": -12.05,
+          "fees": 1.5,
+          "market_result": 191.53,
+          "net_result": 190.03,
+          "closing": 6280.94,
+          "units_open": 115.86801117,
+          "units_close": 120.66610729,
+          "price": 10.4,
+          "fx": 5.01,
+          "evidence": [
+            "INV-001-2026-03-AP",
+            "INV-001-2026-03-TX"
+          ]
+        },
+        {
+          "month": "2026-04",
+          "label": "Abr/26",
+          "opening": 6280.94,
+          "contributions": 300,
+          "withdrawals": 0,
+          "asset_effect": 211.59,
+          "fx_effect": -77.83,
+          "fees": 1.75,
+          "market_result": 133.76,
+          "net_result": 132.01,
+          "closing": 6712.95,
+          "units_open": 120.66610729,
+          "units_close": 126.30388037,
+          "price": 10.75,
+          "fx": 4.95,
+          "evidence": [
+            "INV-001-2026-04-AP",
+            "INV-001-2026-04-TX"
+          ]
+        },
+        {
+          "month": "2026-05",
+          "label": "Mai/26",
+          "opening": 6712.95,
+          "contributions": 250,
+          "withdrawals": 0,
+          "asset_effect": -281.34,
+          "fx_effect": -39.03,
+          "fees": 0.0,
+          "market_result": -320.37,
+          "net_result": -320.37,
+          "closing": 6642.58,
+          "units_open": 126.30388037,
+          "units_close": 131.23718213,
+          "price": 10.3,
+          "fx": 4.92,
+          "evidence": [
+            "INV-001-2026-05-AP"
+          ]
+        },
+        {
+          "month": "2026-06",
+          "label": "Jun/26",
+          "opening": 6642.58,
+          "contributions": 300,
+          "withdrawals": 0,
+          "asset_effect": 161.42,
+          "fx_effect": 69.23,
+          "fees": 1.75,
+          "market_result": 230.65,
+          "net_result": 228.9,
+          "closing": 7171.48,
+          "units_open": 131.23718213,
+          "units_close": 136.95871512,
+          "price": 10.55,
+          "fx": 4.97,
+          "evidence": [
+            "INV-001-2026-06-AP",
+            "INV-001-2026-06-TX"
+          ]
+        },
+        {
+          "month": "2026-07",
+          "label": "Jul/26",
+          "opening": 7171.48,
+          "contributions": 250,
+          "withdrawals": 0,
+          "asset_effect": 170.17,
+          "fx_effect": -103.54,
+          "fees": 1.5,
+          "market_result": 66.63,
+          "net_result": 65.13,
+          "closing": 7486.61,
+          "units_open": 136.95871512,
+          "units_close": 141.68282698,
+          "price": 10.8,
+          "fx": 4.9,
+          "evidence": [
+            "INV-001-2026-07-AP",
+            "INV-001-2026-07-TX"
+          ]
+        },
+        {
+          "month": "2026-08",
+          "label": "Ago/26",
+          "opening": 7486.61,
+          "contributions": 300,
+          "withdrawals": 0,
+          "asset_effect": -138.85,
+          "fx_effect": -30.04,
+          "fees": 1.75,
+          "market_result": -168.89,
+          "net_result": -170.64,
+          "closing": 7615.97,
+          "units_open": 141.68282698,
+          "units_close": 147.48239395,
+          "price": 10.6,
+          "fx": 4.88,
+          "evidence": [
+            "INV-001-2026-08-AP",
+            "INV-001-2026-08-TX"
+          ]
+        },
+        {
+          "month": "2026-09",
+          "label": "Set/26",
+          "opening": 7615.97,
+          "contributions": 250,
+          "withdrawals": 0,
+          "asset_effect": 251.9,
+          "fx_effect": 80.75,
+          "fees": 1.5,
+          "market_result": 332.65,
+          "net_result": 331.15,
+          "closing": 8197.12,
+          "units_open": 147.48239395,
+          "units_close": 152.11343862,
+          "price": 10.95,
+          "fx": 4.93,
+          "evidence": [
+            "INV-001-2026-09-AP",
+            "INV-001-2026-09-TX"
+          ]
+        },
+        {
+          "month": "2026-10",
+          "label": "Out/26",
+          "opening": 8197.12,
+          "contributions": 300,
+          "withdrawals": 0,
+          "asset_effect": -187.48,
+          "fx_effect": -65.1,
+          "fees": 1.75,
+          "market_result": -252.58,
+          "net_result": -254.33,
+          "closing": 8242.79,
+          "units_open": 152.11343862,
+          "units_close": 157.84705481,
+          "price": 10.7,
+          "fx": 4.89,
+          "evidence": [
+            "INV-001-2026-10-AP",
+            "INV-001-2026-10-TX"
+          ]
+        },
+        {
+          "month": "2026-11",
+          "label": "Nov/26",
+          "opening": 8242.79,
+          "contributions": 250,
+          "withdrawals": 0,
+          "asset_effect": 308.75,
+          "fx_effect": 105.13,
+          "fees": 1.5,
+          "market_result": 413.88,
+          "net_result": 412.38,
+          "closing": 8905.17,
+          "units_open": 157.84705481,
+          "units_close": 162.39705936,
+          "price": 11.1,
+          "fx": 4.95,
+          "evidence": [
+            "INV-001-2026-11-AP",
+            "INV-001-2026-11-TX"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "INV-002",
+      "name": "Theo Almeida",
+      "kind": "Investidor de longo prazo",
+      "description": "Mantém a posição durante o período, sem aportes ou resgates.",
+      "opening_balance": 9000.0,
+      "monthly": [
+        {
+          "month": "2025-12",
+          "label": "Dez/25",
+          "opening": 9000.0,
+          "contributions": 0,
+          "withdrawals": 0,
+          "asset_effect": 0.0,
+          "fx_effect": 0.0,
+          "fees": 1.5,
+          "market_result": 0.0,
+          "net_result": -1.5,
+          "closing": 8998.5,
+          "units_open": 180,
+          "units_close": 180,
+          "price": 10.0,
+          "fx": 5.0,
+          "evidence": [
+            "INV-002-2025-12-TX"
+          ]
+        },
+        {
+          "month": "2026-01",
+          "label": "Jan/26",
+          "opening": 8998.5,
+          "contributions": 0,
+          "withdrawals": 0,
+          "asset_effect": 180.0,
+          "fx_effect": -36.72,
+          "fees": 1.5,
+          "market_result": 143.28,
+          "net_result": 141.78,
+          "closing": 9140.28,
+          "units_open": 180,
+          "units_close": 180,
+          "price": 10.2,
+          "fx": 4.98,
+          "evidence": [
+            "INV-002-2026-01-TX"
+          ]
+        },
+        {
+          "month": "2026-02",
+          "label": "Fev/26",
+          "opening": 9140.28,
+          "contributions": 0,
+          "withdrawals": 0,
+          "asset_effect": -134.46,
+          "fx_effect": 72.36,
+          "fees": 1.75,
+          "market_result": -62.1,
+          "net_result": -63.85,
+          "closing": 9076.43,
+          "units_open": 180,
+          "units_close": 180,
+          "price": 10.05,
+          "fx": 5.02,
+          "evidence": [
+            "INV-002-2026-02-TX"
+          ]
+        },
+        {
+          "month": "2026-03",
+          "label": "Mar/26",
+          "opening": 9076.43,
+          "contributions": 0,
+          "withdrawals": 0,
+          "asset_effect": 316.26,
+          "fx_effect": -18.72,
+          "fees": 1.5,
+          "market_result": 297.54,
+          "net_result": 296.04,
+          "closing": 9372.47,
+          "units_open": 180,
+          "units_close": 180,
+          "price": 10.4,
+          "fx": 5.01,
+          "evidence": [
+            "INV-002-2026-03-TX"
+          ]
+        },
+        {
+          "month": "2026-04",
+          "label": "Abr/26",
+          "opening": 9372.47,
+          "contributions": 0,
+          "withdrawals": 0,
+          "asset_effect": 315.63,
+          "fx_effect": -116.1,
+          "fees": 1.75,
+          "market_result": 199.53,
+          "net_result": 197.78,
+          "closing": 9570.25,
+          "units_open": 180,
+          "units_close": 180,
+          "price": 10.75,
+          "fx": 4.95,
+          "evidence": [
+            "INV-002-2026-04-TX"
+          ]
+        },
+        {
+          "month": "2026-05",
+          "label": "Mai/26",
+          "opening": 9570.25,
+          "contributions": 0,
+          "withdrawals": 0,
+          "asset_effect": -400.95,
+          "fx_effect": -55.62,
+          "fees": 0.0,
+          "market_result": -456.57,
+          "net_result": -456.57,
+          "closing": 9113.68,
+          "units_open": 180,
+          "units_close": 180,
+          "price": 10.3,
+          "fx": 4.92,
+          "evidence": []
+        },
+        {
+          "month": "2026-06",
+          "label": "Jun/26",
+          "opening": 9113.68,
+          "contributions": 0,
+          "withdrawals": 0,
+          "asset_effect": 221.4,
+          "fx_effect": 94.95,
+          "fees": 1.75,
+          "market_result": 316.35,
+          "net_result": 314.6,
+          "closing": 9428.28,
+          "units_open": 180,
+          "units_close": 180,
+          "price": 10.55,
+          "fx": 4.97,
+          "evidence": [
+            "INV-002-2026-06-TX"
+          ]
+        },
+        {
+          "month": "2026-07",
+          "label": "Jul/26",
+          "opening": 9428.28,
+          "contributions": 0,
+          "withdrawals": 0,
+          "asset_effect": 223.65,
+          "fx_effect": -136.08,
+          "fees": 1.5,
+          "market_result": 87.57,
+          "net_result": 86.07,
+          "closing": 9514.35,
+          "units_open": 180,
+          "units_close": 180,
+          "price": 10.8,
+          "fx": 4.9,
+          "evidence": [
+            "INV-002-2026-07-TX"
+          ]
+        },
+        {
+          "month": "2026-08",
+          "label": "Ago/26",
+          "opening": 9514.35,
+          "contributions": 0,
+          "withdrawals": 0,
+          "asset_effect": -176.4,
+          "fx_effect": -38.16,
+          "fees": 1.75,
+          "market_result": -214.56,
+          "net_result": -216.31,
+          "closing": 9298.04,
+          "units_open": 180,
+          "units_close": 180,
+          "price": 10.6,
+          "fx": 4.88,
+          "evidence": [
+            "INV-002-2026-08-TX"
+          ]
+        },
+        {
+          "month": "2026-09",
+          "label": "Set/26",
+          "opening": 9298.04,
+          "contributions": 0,
+          "withdrawals": 0,
+          "asset_effect": 307.44,
+          "fx_effect": 98.55,
+          "fees": 1.5,
+          "market_result": 405.99,
+          "net_result": 404.49,
+          "closing": 9702.53,
+          "units_open": 180,
+          "units_close": 180,
+          "price": 10.95,
+          "fx": 4.93,
+          "evidence": [
+            "INV-002-2026-09-TX"
+          ]
+        },
+        {
+          "month": "2026-10",
+          "label": "Out/26",
+          "opening": 9702.53,
+          "contributions": 0,
+          "withdrawals": 0,
+          "asset_effect": -221.85,
+          "fx_effect": -77.04,
+          "fees": 1.75,
+          "market_result": -298.89,
+          "net_result": -300.64,
+          "closing": 9401.89,
+          "units_open": 180,
+          "units_close": 180,
+          "price": 10.7,
+          "fx": 4.89,
+          "evidence": [
+            "INV-002-2026-10-TX"
+          ]
+        },
+        {
+          "month": "2026-11",
+          "label": "Nov/26",
+          "opening": 9401.89,
+          "contributions": 0,
+          "withdrawals": 0,
+          "asset_effect": 352.08,
+          "fx_effect": 119.88,
+          "fees": 1.5,
+          "market_result": 471.96,
+          "net_result": 470.46,
+          "closing": 9872.35,
+          "units_open": 180,
+          "units_close": 180,
+          "price": 11.1,
+          "fx": 4.95,
+          "evidence": [
+            "INV-002-2026-11-TX"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "INV-003",
+      "name": "Maya Costa",
+      "kind": "Resgate parcial",
+      "description": "Faz resgates pontuais para usar parte do dinheiro investido.",
+      "opening_balance": 7500.0,
+      "monthly": [
+        {
+          "month": "2025-12",
+          "label": "Dez/25",
+          "opening": 7500.0,
+          "contributions": 0,
+          "withdrawals": 0,
+          "asset_effect": 0.0,
+          "fx_effect": 0.0,
+          "fees": 1.5,
+          "market_result": 0.0,
+          "net_result": -1.5,
+          "closing": 7498.5,
+          "units_open": 150,
+          "units_close": 150,
+          "price": 10.0,
+          "fx": 5.0,
+          "evidence": [
+            "INV-003-2025-12-TX"
+          ]
+        },
+        {
+          "month": "2026-01",
+          "label": "Jan/26",
+          "opening": 7498.5,
+          "contributions": 0,
+          "withdrawals": 0,
+          "asset_effect": 150.0,
+          "fx_effect": -30.6,
+          "fees": 1.5,
+          "market_result": 119.4,
+          "net_result": 117.9,
+          "closing": 7616.4,
+          "units_open": 150,
+          "units_close": 150,
+          "price": 10.2,
+          "fx": 4.98,
+          "evidence": [
+            "INV-003-2026-01-TX"
+          ]
+        },
+        {
+          "month": "2026-02",
+          "label": "Fev/26",
+          "opening": 7616.4,
+          "contributions": 0,
+          "withdrawals": 0,
+          "asset_effect": -112.05,
+          "fx_effect": 60.3,
+          "fees": 1.75,
+          "market_result": -51.75,
+          "net_result": -53.5,
+          "closing": 7562.9,
+          "units_open": 150,
+          "units_close": 150,
+          "price": 10.05,
+          "fx": 5.02,
+          "evidence": [
+            "INV-003-2026-02-TX"
+          ]
+        },
+        {
+          "month": "2026-03",
+          "label": "Mar/26",
+          "opening": 7562.9,
+          "contributions": 0,
+          "withdrawals": 180,
+          "asset_effect": 263.55,
+          "fx_effect": -15.6,
+          "fees": 1.5,
+          "market_result": 247.95,
+          "net_result": 246.45,
+          "closing": 7629.35,
+          "units_open": 150,
+          "units_close": 146.5453708,
+          "price": 10.4,
+          "fx": 5.01,
+          "evidence": [
+            "INV-003-2026-03-RE",
+            "INV-003-2026-03-TX"
+          ]
+        },
+        {
+          "month": "2026-04",
+          "label": "Abr/26",
+          "opening": 7629.35,
+          "contributions": 0,
+          "withdrawals": 0,
+          "asset_effect": 256.97,
+          "fx_effect": -94.52,
+          "fees": 1.75,
+          "market_result": 162.45,
+          "net_result": 160.7,
+          "closing": 7790.05,
+          "units_open": 146.5453708,
+          "units_close": 146.5453708,
+          "price": 10.75,
+          "fx": 4.95,
+          "evidence": [
+            "INV-003-2026-04-TX"
+          ]
+        },
+        {
+          "month": "2026-05",
+          "label": "Mai/26",
+          "opening": 7790.05,
+          "contributions": 0,
+          "withdrawals": 0,
+          "asset_effect": -326.43,
+          "fx_effect": -45.28,
+          "fees": 0.0,
+          "market_result": -371.71,
+          "net_result": -371.71,
+          "closing": 7418.34,
+          "units_open": 146.5453708,
+          "units_close": 146.5453708,
+          "price": 10.3,
+          "fx": 4.92,
+          "evidence": []
+        },
+        {
+          "month": "2026-06",
+          "label": "Jun/26",
+          "opening": 7418.34,
+          "contributions": 0,
+          "withdrawals": 0,
+          "asset_effect": 180.25,
+          "fx_effect": 77.3,
+          "fees": 1.75,
+          "market_result": 257.55,
+          "net_result": 255.8,
+          "closing": 7674.14,
+          "units_open": 146.5453708,
+          "units_close": 146.5453708,
+          "price": 10.55,
+          "fx": 4.97,
+          "evidence": [
+            "INV-003-2026-06-TX"
+          ]
+        },
+        {
+          "month": "2026-07",
+          "label": "Jul/26",
+          "opening": 7674.14,
+          "contributions": 0,
+          "withdrawals": 220,
+          "asset_effect": 182.08,
+          "fx_effect": -110.79,
+          "fees": 1.5,
+          "market_result": 71.29,
+          "net_result": 69.79,
+          "closing": 7523.93,
+          "units_open": 146.5453708,
+          "units_close": 142.38815235,
+          "price": 10.8,
+          "fx": 4.9,
+          "evidence": [
+            "INV-003-2026-07-RE",
+            "INV-003-2026-07-TX"
+          ]
+        },
+        {
+          "month": "2026-08",
+          "label": "Ago/26",
+          "opening": 7523.93,
+          "contributions": 0,
+          "withdrawals": 0,
+          "asset_effect": -139.54,
+          "fx_effect": -30.19,
+          "fees": 1.75,
+          "market_result": -169.73,
+          "net_result": -171.48,
+          "closing": 7352.45,
+          "units_open": 142.38815235,
+          "units_close": 142.38815235,
+          "price": 10.6,
+          "fx": 4.88,
+          "evidence": [
+            "INV-003-2026-08-TX"
+          ]
+        },
+        {
+          "month": "2026-09",
+          "label": "Set/26",
+          "opening": 7352.45,
+          "contributions": 0,
+          "withdrawals": 0,
+          "asset_effect": 243.2,
+          "fx_effect": 77.96,
+          "fees": 1.5,
+          "market_result": 321.16,
+          "net_result": 319.66,
+          "closing": 7672.11,
+          "units_open": 142.38815235,
+          "units_close": 142.38815235,
+          "price": 10.95,
+          "fx": 4.93,
+          "evidence": [
+            "INV-003-2026-09-TX"
+          ]
+        },
+        {
+          "month": "2026-10",
+          "label": "Out/26",
+          "opening": 7672.11,
+          "contributions": 0,
+          "withdrawals": 150,
+          "asset_effect": -175.49,
+          "fx_effect": -60.94,
+          "fees": 1.75,
+          "market_result": -236.43,
+          "net_result": -238.18,
+          "closing": 7283.93,
+          "units_open": 142.38815235,
+          "units_close": 139.52134426,
+          "price": 10.7,
+          "fx": 4.89,
+          "evidence": [
+            "INV-003-2026-10-RE",
+            "INV-003-2026-10-TX"
+          ]
+        },
+        {
+          "month": "2026-11",
+          "label": "Nov/26",
+          "opening": 7283.93,
+          "contributions": 0,
+          "withdrawals": 0,
+          "asset_effect": 272.9,
+          "fx_effect": 92.92,
+          "fees": 1.5,
+          "market_result": 365.82,
+          "net_result": 364.32,
+          "closing": 7648.25,
+          "units_open": 139.52134426,
+          "units_close": 139.52134426,
+          "price": 11.1,
+          "fx": 4.95,
+          "evidence": [
+            "INV-003-2026-11-TX"
+          ]
+        }
+      ]
+    }
+  ],
+  "market": [
+    {
+      "month": "2025-12",
+      "label": "Dez/25",
+      "price": 10.0,
+      "fx": 5.0
+    },
+    {
+      "month": "2026-01",
+      "label": "Jan/26",
+      "price": 10.2,
+      "fx": 4.98
+    },
+    {
+      "month": "2026-02",
+      "label": "Fev/26",
+      "price": 10.05,
+      "fx": 5.02
+    },
+    {
+      "month": "2026-03",
+      "label": "Mar/26",
+      "price": 10.4,
+      "fx": 5.01
+    },
+    {
+      "month": "2026-04",
+      "label": "Abr/26",
+      "price": 10.75,
+      "fx": 4.95
+    },
+    {
+      "month": "2026-05",
+      "label": "Mai/26",
+      "price": 10.3,
+      "fx": 4.92
+    },
+    {
+      "month": "2026-06",
+      "label": "Jun/26",
+      "price": 10.55,
+      "fx": 4.97
+    },
+    {
+      "month": "2026-07",
+      "label": "Jul/26",
+      "price": 10.8,
+      "fx": 4.9
+    },
+    {
+      "month": "2026-08",
+      "label": "Ago/26",
+      "price": 10.6,
+      "fx": 4.88
+    },
+    {
+      "month": "2026-09",
+      "label": "Set/26",
+      "price": 10.95,
+      "fx": 4.93
+    },
+    {
+      "month": "2026-10",
+      "label": "Out/26",
+      "price": 10.7,
+      "fx": 4.89
+    },
+    {
+      "month": "2026-11",
+      "label": "Nov/26",
+      "price": 11.1,
+      "fx": 4.95
+    }
+  ]
+}
