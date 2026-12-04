@@ -9,27 +9,30 @@
       "name": "Luna Martins",
       "kind": "Aportadora mensal",
       "description": "Investe um valor todos os meses para construir patrimônio.",
-      "opening_balance": 5000.0,
+      "opening_balance": 5000,
       "monthly": [
         {
           "month": "2025-12",
           "label": "Dez/25",
-          "opening": 5000.0,
+          "opening": 5000,
           "contributions": 250,
           "withdrawals": 0,
-          "asset_effect": 0.0,
-          "fx_effect": 0.0,
+          "asset_effect": 0,
+          "fx_effect": 0,
           "fees": 1.5,
-          "market_result": 0.0,
+          "market_result": 0,
           "net_result": -1.5,
           "closing": 5248.5,
           "units_open": 100,
-          "units_close": 105.0,
-          "price": 10.0,
-          "fx": 5.0,
+          "units_close": 105,
+          "price": 10,
+          "fx": 5,
           "evidence": [
             "INV-001-2025-12-AP",
             "INV-001-2025-12-TX"
+          ],
+          "market_evidence": [
+            "MKT-2025-12"
           ]
         },
         {
@@ -38,19 +41,23 @@
           "opening": 5248.5,
           "contributions": 250,
           "withdrawals": 0,
-          "asset_effect": 105.0,
+          "asset_effect": 105,
           "fx_effect": -21.42,
           "fees": 1.5,
           "market_result": 83.58,
           "net_result": 82.08,
           "closing": 5580.58,
-          "units_open": 105.0,
+          "units_open": 105,
           "units_close": 109.92164737,
           "price": 10.2,
           "fx": 4.98,
           "evidence": [
             "INV-001-2026-01-AP",
             "INV-001-2026-01-TX"
+          ],
+          "market_evidence": [
+            "MKT-2025-12",
+            "MKT-2026-01"
           ]
         },
         {
@@ -72,6 +79,10 @@
           "evidence": [
             "INV-001-2026-02-AP",
             "INV-001-2026-02-TX"
+          ],
+          "market_evidence": [
+            "MKT-2026-01",
+            "MKT-2026-02"
           ]
         },
         {
@@ -93,6 +104,10 @@
           "evidence": [
             "INV-001-2026-03-AP",
             "INV-001-2026-03-TX"
+          ],
+          "market_evidence": [
+            "MKT-2026-02",
+            "MKT-2026-03"
           ]
         },
         {
@@ -114,6 +129,10 @@
           "evidence": [
             "INV-001-2026-04-AP",
             "INV-001-2026-04-TX"
+          ],
+          "market_evidence": [
+            "MKT-2026-03",
+            "MKT-2026-04"
           ]
         },
         {
@@ -124,7 +143,7 @@
           "withdrawals": 0,
           "asset_effect": -281.34,
           "fx_effect": -39.03,
-          "fees": 0.0,
+          "fees": 0,
           "market_result": -320.37,
           "net_result": -320.37,
           "closing": 6642.58,
@@ -134,6 +153,10 @@
           "fx": 4.92,
           "evidence": [
             "INV-001-2026-05-AP"
+          ],
+          "market_evidence": [
+            "MKT-2026-04",
+            "MKT-2026-05"
           ]
         },
         {
@@ -155,6 +178,10 @@
           "evidence": [
             "INV-001-2026-06-AP",
             "INV-001-2026-06-TX"
+          ],
+          "market_evidence": [
+            "MKT-2026-05",
+            "MKT-2026-06"
           ]
         },
         {
@@ -176,6 +203,10 @@
           "evidence": [
             "INV-001-2026-07-AP",
             "INV-001-2026-07-TX"
+          ],
+          "market_evidence": [
+            "MKT-2026-06",
+            "MKT-2026-07"
           ]
         },
         {
@@ -197,6 +228,10 @@
           "evidence": [
             "INV-001-2026-08-AP",
             "INV-001-2026-08-TX"
+          ],
+          "market_evidence": [
+            "MKT-2026-07",
+            "MKT-2026-08"
           ]
         },
         {
@@ -218,6 +253,10 @@
           "evidence": [
             "INV-001-2026-09-AP",
             "INV-001-2026-09-TX"
+          ],
+          "market_evidence": [
+            "MKT-2026-08",
+            "MKT-2026-09"
           ]
         },
         {
@@ -239,6 +278,10 @@
           "evidence": [
             "INV-001-2026-10-AP",
             "INV-001-2026-10-TX"
+          ],
+          "market_evidence": [
+            "MKT-2026-09",
+            "MKT-2026-10"
           ]
         },
         {
@@ -260,6 +303,10 @@
           "evidence": [
             "INV-001-2026-11-AP",
             "INV-001-2026-11-TX"
+          ],
+          "market_evidence": [
+            "MKT-2026-10",
+            "MKT-2026-11"
           ]
         }
       ]
@@ -269,26 +316,29 @@
       "name": "Theo Almeida",
       "kind": "Investidor de longo prazo",
       "description": "Mantém a posição durante o período, sem aportes ou resgates.",
-      "opening_balance": 9000.0,
+      "opening_balance": 9000,
       "monthly": [
         {
           "month": "2025-12",
           "label": "Dez/25",
-          "opening": 9000.0,
+          "opening": 9000,
           "contributions": 0,
           "withdrawals": 0,
-          "asset_effect": 0.0,
-          "fx_effect": 0.0,
+          "asset_effect": 0,
+          "fx_effect": 0,
           "fees": 1.5,
-          "market_result": 0.0,
+          "market_result": 0,
           "net_result": -1.5,
           "closing": 8998.5,
           "units_open": 180,
           "units_close": 180,
-          "price": 10.0,
-          "fx": 5.0,
+          "price": 10,
+          "fx": 5,
           "evidence": [
             "INV-002-2025-12-TX"
+          ],
+          "market_evidence": [
+            "MKT-2025-12"
           ]
         },
         {
@@ -297,7 +347,7 @@
           "opening": 8998.5,
           "contributions": 0,
           "withdrawals": 0,
-          "asset_effect": 180.0,
+          "asset_effect": 180,
           "fx_effect": -36.72,
           "fees": 1.5,
           "market_result": 143.28,
@@ -309,6 +359,10 @@
           "fx": 4.98,
           "evidence": [
             "INV-002-2026-01-TX"
+          ],
+          "market_evidence": [
+            "MKT-2025-12",
+            "MKT-2026-01"
           ]
         },
         {
@@ -329,6 +383,10 @@
           "fx": 5.02,
           "evidence": [
             "INV-002-2026-02-TX"
+          ],
+          "market_evidence": [
+            "MKT-2026-01",
+            "MKT-2026-02"
           ]
         },
         {
@@ -349,6 +407,10 @@
           "fx": 5.01,
           "evidence": [
             "INV-002-2026-03-TX"
+          ],
+          "market_evidence": [
+            "MKT-2026-02",
+            "MKT-2026-03"
           ]
         },
         {
@@ -369,6 +431,10 @@
           "fx": 4.95,
           "evidence": [
             "INV-002-2026-04-TX"
+          ],
+          "market_evidence": [
+            "MKT-2026-03",
+            "MKT-2026-04"
           ]
         },
         {
@@ -379,7 +445,7 @@
           "withdrawals": 0,
           "asset_effect": -400.95,
           "fx_effect": -55.62,
-          "fees": 0.0,
+          "fees": 0,
           "market_result": -456.57,
           "net_result": -456.57,
           "closing": 9113.68,
@@ -387,7 +453,11 @@
           "units_close": 180,
           "price": 10.3,
           "fx": 4.92,
-          "evidence": []
+          "evidence": [],
+          "market_evidence": [
+            "MKT-2026-04",
+            "MKT-2026-05"
+          ]
         },
         {
           "month": "2026-06",
@@ -407,6 +477,10 @@
           "fx": 4.97,
           "evidence": [
             "INV-002-2026-06-TX"
+          ],
+          "market_evidence": [
+            "MKT-2026-05",
+            "MKT-2026-06"
           ]
         },
         {
@@ -427,6 +501,10 @@
           "fx": 4.9,
           "evidence": [
             "INV-002-2026-07-TX"
+          ],
+          "market_evidence": [
+            "MKT-2026-06",
+            "MKT-2026-07"
           ]
         },
         {
@@ -447,6 +525,10 @@
           "fx": 4.88,
           "evidence": [
             "INV-002-2026-08-TX"
+          ],
+          "market_evidence": [
+            "MKT-2026-07",
+            "MKT-2026-08"
           ]
         },
         {
@@ -467,6 +549,10 @@
           "fx": 4.93,
           "evidence": [
             "INV-002-2026-09-TX"
+          ],
+          "market_evidence": [
+            "MKT-2026-08",
+            "MKT-2026-09"
           ]
         },
         {
@@ -487,6 +573,10 @@
           "fx": 4.89,
           "evidence": [
             "INV-002-2026-10-TX"
+          ],
+          "market_evidence": [
+            "MKT-2026-09",
+            "MKT-2026-10"
           ]
         },
         {
@@ -507,6 +597,10 @@
           "fx": 4.95,
           "evidence": [
             "INV-002-2026-11-TX"
+          ],
+          "market_evidence": [
+            "MKT-2026-10",
+            "MKT-2026-11"
           ]
         }
       ]
@@ -516,26 +610,29 @@
       "name": "Maya Costa",
       "kind": "Resgate parcial",
       "description": "Faz resgates pontuais para usar parte do dinheiro investido.",
-      "opening_balance": 7500.0,
+      "opening_balance": 7500,
       "monthly": [
         {
           "month": "2025-12",
           "label": "Dez/25",
-          "opening": 7500.0,
+          "opening": 7500,
           "contributions": 0,
           "withdrawals": 0,
-          "asset_effect": 0.0,
-          "fx_effect": 0.0,
+          "asset_effect": 0,
+          "fx_effect": 0,
           "fees": 1.5,
-          "market_result": 0.0,
+          "market_result": 0,
           "net_result": -1.5,
           "closing": 7498.5,
           "units_open": 150,
           "units_close": 150,
-          "price": 10.0,
-          "fx": 5.0,
+          "price": 10,
+          "fx": 5,
           "evidence": [
             "INV-003-2025-12-TX"
+          ],
+          "market_evidence": [
+            "MKT-2025-12"
           ]
         },
         {
@@ -544,7 +641,7 @@
           "opening": 7498.5,
           "contributions": 0,
           "withdrawals": 0,
-          "asset_effect": 150.0,
+          "asset_effect": 150,
           "fx_effect": -30.6,
           "fees": 1.5,
           "market_result": 119.4,
@@ -556,6 +653,10 @@
           "fx": 4.98,
           "evidence": [
             "INV-003-2026-01-TX"
+          ],
+          "market_evidence": [
+            "MKT-2025-12",
+            "MKT-2026-01"
           ]
         },
         {
@@ -576,6 +677,10 @@
           "fx": 5.02,
           "evidence": [
             "INV-003-2026-02-TX"
+          ],
+          "market_evidence": [
+            "MKT-2026-01",
+            "MKT-2026-02"
           ]
         },
         {
@@ -597,6 +702,10 @@
           "evidence": [
             "INV-003-2026-03-RE",
             "INV-003-2026-03-TX"
+          ],
+          "market_evidence": [
+            "MKT-2026-02",
+            "MKT-2026-03"
           ]
         },
         {
@@ -617,6 +726,10 @@
           "fx": 4.95,
           "evidence": [
             "INV-003-2026-04-TX"
+          ],
+          "market_evidence": [
+            "MKT-2026-03",
+            "MKT-2026-04"
           ]
         },
         {
@@ -627,7 +740,7 @@
           "withdrawals": 0,
           "asset_effect": -326.43,
           "fx_effect": -45.28,
-          "fees": 0.0,
+          "fees": 0,
           "market_result": -371.71,
           "net_result": -371.71,
           "closing": 7418.34,
@@ -635,7 +748,11 @@
           "units_close": 146.5453708,
           "price": 10.3,
           "fx": 4.92,
-          "evidence": []
+          "evidence": [],
+          "market_evidence": [
+            "MKT-2026-04",
+            "MKT-2026-05"
+          ]
         },
         {
           "month": "2026-06",
@@ -655,6 +772,10 @@
           "fx": 4.97,
           "evidence": [
             "INV-003-2026-06-TX"
+          ],
+          "market_evidence": [
+            "MKT-2026-05",
+            "MKT-2026-06"
           ]
         },
         {
@@ -676,6 +797,10 @@
           "evidence": [
             "INV-003-2026-07-RE",
             "INV-003-2026-07-TX"
+          ],
+          "market_evidence": [
+            "MKT-2026-06",
+            "MKT-2026-07"
           ]
         },
         {
@@ -696,6 +821,10 @@
           "fx": 4.88,
           "evidence": [
             "INV-003-2026-08-TX"
+          ],
+          "market_evidence": [
+            "MKT-2026-07",
+            "MKT-2026-08"
           ]
         },
         {
@@ -716,6 +845,10 @@
           "fx": 4.93,
           "evidence": [
             "INV-003-2026-09-TX"
+          ],
+          "market_evidence": [
+            "MKT-2026-08",
+            "MKT-2026-09"
           ]
         },
         {
@@ -737,6 +870,10 @@
           "evidence": [
             "INV-003-2026-10-RE",
             "INV-003-2026-10-TX"
+          ],
+          "market_evidence": [
+            "MKT-2026-09",
+            "MKT-2026-10"
           ]
         },
         {
@@ -757,6 +894,10 @@
           "fx": 4.95,
           "evidence": [
             "INV-003-2026-11-TX"
+          ],
+          "market_evidence": [
+            "MKT-2026-10",
+            "MKT-2026-11"
           ]
         }
       ]
@@ -766,8 +907,8 @@
     {
       "month": "2025-12",
       "label": "Dez/25",
-      "price": 10.0,
-      "fx": 5.0
+      "price": 10,
+      "fx": 5
     },
     {
       "month": "2026-01",
