@@ -49,4 +49,17 @@
 <div><b>Depósito</b><span>Dinheiro que você colocou.</span></div><div><b>Retirada</b><span>Dinheiro que você tirou.</span></div><div><b>Mudança no investimento</b><span>Quanto o valor do investimento subiu ou caiu.</span></div><div><b>Mudança no dólar</b><span>Quanto a cotação do dólar alterou o valor em reais.</span></div><div><b>Taxas</b><span>Valores cobrados pelo serviço.</span></div><div><b>Registro</b><span>Informação que permite localizar uma movimentação.</span></div>
 </div></section>
 <section class="panel about-panel" id="sobre"><div class="panel-head"><div><p class="eyebrow">SOBRE O PROJETO</p><h2>O que é o Goblin Invest?</h2></div></div><p class="about-intro">Uma ferramenta que ajuda qualquer pessoa a entender o próprio extrato de investimentos, sem complicar.</p><div class="about-points"><div><b>O que você vê</b><span>Quanto dinheiro tem, depositou, retirou, ganhou ou perdeu e quanto pagou de taxas.</span></div><div><b>Como funciona</b><span>Três perfis fictícios e 12 meses de movimentações para mostrar, de forma clara, por que o saldo mudou.</span></div><div><b>Para que serve</b><span>Aprender a ler as movimentações e entender de onde veio cada mudança no saldo.</span></div></div><p class="about-disclaimer">Projeto educacional. Todos os dados são fictícios. O Goblin Invest não oferece recomendações de investimento.</p></section><footer><div class="footer-brand"><img class="footer-logo" src="static/goblin-logo.webp" alt="Goblin Invest"><b>GOBLIN INVEST</b></div><p>Projeto educacional · Dados 100% fictícios · Dezembro/2025 a novembro/2026.</p></footer>
-</section></main></div><script src="static/app.js"></script></body></html>
+</section></main></div><div class="summary-modal" id="summaryModal" hidden>
+<div class="summary-backdrop" data-close-summary></div>
+<section class="summary-dialog" role="dialog" aria-modal="true" aria-labelledby="summaryModalTitle" aria-describedby="summaryModalDescription" tabindex="-1">
+<button class="summary-close" type="button" aria-label="Fechar resumo" data-close-summary>×</button>
+<p class="eyebrow">RESUMO DO INVESTIMENTO</p>
+<h2 id="summaryModalTitle">Por que meu saldo mudou?</h2>
+<p class="summary-modal-meta" id="summaryModalMeta"></p>
+<p class="summary-modal-description" id="summaryModalDescription"></p>
+<div class="summary-modal-total" id="summaryModalTotal"></div>
+<div class="summary-modal-breakdown" id="summaryModalBreakdown"></div>
+<p class="summary-modal-note">Depósitos e retiradas alteram o saldo, mas não representam lucro ou prejuízo do investimento.</p>
+<button class="summary-done" type="button" data-close-summary>Entendi</button>
+</section>
+</div><script src="static/app.js"></script></body></html>
