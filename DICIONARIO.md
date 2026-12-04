@@ -17,7 +17,7 @@
 
 ## `mercado.csv`
 
-`mes`: competência AAAA-MM; `rotulo`: rótulo curto; `preco_ativo_usd`: preço do ativo em USD; `cambio_brl_por_usd`: taxa BRL por USD.
+`id`: identificador da cotação (`MKT-AAAA-MM`); `mes`: competência AAAA-MM; `rotulo`: rótulo curto; `preco_ativo_usd`: preço do ativo em USD; `cambio_brl_por_usd`: taxa BRL por USD.
 
 ## Convenção de cálculo
 
@@ -31,3 +31,8 @@ As taxas são custos em BRL e são subtraídas uma vez da reconciliação. O gab
 Cada mês em `data/dados.json` contém uma lista `evidence` com os IDs dos registros de `data/movimentos.csv` que sustentam aportes, resgates e taxas daquele período. A interface apresenta esses IDs junto ao resumo mensal. Quando a lista está vazia, isso significa que não houve movimentação de caixa registrada no mês; nesse caso, a variação de mercado é apoiada pelas cotações do mês em `data/mercado.csv`.
 
 A ausência de um ID de movimentação não deve ser interpretada como ausência de variação do ativo ou do câmbio.
+
+
+## Rastreabilidade das cotações
+
+O campo `market_evidence` de cada mês em `data/dados.json` identifica as cotações de início e fim usadas na decomposição dos efeitos do ativo e do câmbio. Os identificadores seguem o padrão `MKT-AAAA-MM` e também constam na coluna `ids_cotacao` de `data/gabarito_mensal.csv`. A lista `evidence` identifica as movimentações de caixa em `data/movimentos.csv`; quando vazia, não houve depósito, retirada ou taxa naquele mês.
