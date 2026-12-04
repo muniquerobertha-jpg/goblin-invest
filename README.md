@@ -22,7 +22,7 @@ A demo pública está hospedada na Vercel. O arquivo `index.html` é a entrada. 
 - Doze meses de dados sintéticos, de dezembro de 2025 a novembro de 2026.
 - Indicadores: saldo atual, total aportado, total resgatado, resultado líquido, custos totais e explicação da mudança do saldo.
 - Resumo mensal em linguagem simples, com separação entre efeito do ativo, efeito cambial, depósitos, retiradas e taxas.
-- IDs dos registros de origem exibidos no resumo mensal e na janela “Ver resumo”. Nos meses sem movimentações de caixa, a interface identifica essa ausência e aponta a série de cotações em `data/mercado.csv`.
+- IDs das movimentações e das cotações de início e fim exibidos no resumo mensal e na janela “Ver resumo”.
 - Gráfico de evolução do saldo e tabela numérica equivalente.
 - Histórico de movimentações com identificadores únicos.
 - Exportação dos movimentos em CSV e do extrato em PDF pelo recurso de impressão do navegador.
