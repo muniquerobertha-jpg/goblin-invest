@@ -4,42 +4,52 @@ Aplicação web estática, responsiva e em português para explicar extratos de 
 
 ## Executar localmente
 
-Abra `index.html` em um navegador. Para evitar restrições do navegador ao carregar JSON via `file://`, execute um servidor local na pasta do projeto:
+Na pasta do projeto, execute:
 
 ```bash
 python -m http.server 8000
 ```
-Acesse `http://localhost:8000`. Não há dependências externas de JavaScript.
+
+Acesse `http://localhost:8000`. Não há dependências externas de JavaScript. O servidor local é necessário para carregar os arquivos JSON e CSV.
 
 ## Publicação
 
-Publique a pasta inteira em qualquer hospedagem de site estático (por exemplo, Vercel). O arquivo `index.html` é a entrada. Não renomeie nem mova a pasta `data/` ou `static/`.
+A demo pública está hospedada na Vercel. O arquivo `index.html` é a entrada. Mantenha as pastas `data/` e `static/` junto à página.
 
-## O que está incluído
+## Funcionalidades
 
-- Três perfis: aporte mensal, manutenção da posição e resgate parcial.
-- Doze meses (dez/2025 a nov/2026), com altas, quedas, aportes, resgates e custos.
-- Reconciliação mensal: saldo inicial + aportes − resgates + efeito do ativo + efeito cambial − custos = saldo final.
-- Separação do efeito do ativo e do câmbio: primeiro o ativo ao câmbio anterior; depois o câmbio sobre a posição final em USD.
-- Cinco indicadores na primeira tela: saldo atual, total aportado, total resgatado, resultado líquido e custos totais.
-- IDs de evidência no resumo mensal e arquivo `data/movimentos.csv`.
-- Tabela acessível equivalente ao gráfico, com valores e unidades.
-- Gabarito mensal independente em `data/gabarito_mensal.csv`, disponível para download na interface.
+- Três perfis fictícios: aporte mensal, manutenção da posição e resgate parcial.
+- Doze meses de dados sintéticos, de dezembro de 2025 a novembro de 2026.
+- Indicadores: saldo atual, total aportado, total resgatado, resultado líquido, custos totais e explicação da mudança do saldo.
+- Resumo mensal em linguagem simples, com separação entre efeito do ativo, efeito cambial, depósitos, retiradas e taxas.
+- IDs dos registros de origem exibidos no resumo mensal e na janela “Ver resumo”. Nos meses sem movimentações de caixa, a interface identifica essa ausência e aponta a série de cotações em `data/mercado.csv`.
+- Gráfico de evolução do saldo e tabela numérica equivalente.
+- Histórico de movimentações com identificadores únicos.
+- Exportação dos movimentos em CSV e do extrato em PDF pelo recurso de impressão do navegador.
+- Glossário e explicação das convenções utilizadas.
 
-## Convenções e limitações
+## Dados, convenções e limitações
 
-Todos os dados são fictícios. O ativo de demonstração é cotado em USD e os saldos são exibidos em BRL. As movimentações ocorrem no fechamento de cada mês. As taxas são debitadas no mês indicado. A decomposição cambial usa uma ordem explícita; outras convenções podem distribuir o efeito combinado de modo diferente. O painel não calcula TWR ou MWR, não estima impostos e não é recomendação de investimento.
+Todos os dados são fictícios. O ativo de demonstração é cotado em USD e os saldos são exibidos em BRL. As movimentações ocorrem no fechamento de cada mês. As taxas são debitadas no mês indicado e descontadas uma única vez.
 
-## Arquivos
+A decomposição separa primeiro o efeito do ativo ao câmbio inicial e depois o efeito cambial sobre a posição final em USD. Outras convenções podem distribuir o efeito combinado de modo diferente.
 
-- `data/movimentos.csv`: id, perfil, data, tipo, quantidade, preço unitário, moeda, câmbio aplicado, tarifa e valor em BRL.
-- `data/mercado.csv`: cotações mensais sintéticas do ativo e câmbio.
-- `data/gabarito_mensal.csv`: reconciliação mensal independente por perfil.
-- `data/gabarito_independente.xlsx`: planilha de conferência com abas de gabarito, mercado e dicionário.
-- `data/dados.json`: dados usados pela interface.
+A reconciliação mensal é:
+
+`saldo inicial + aportes − resgates + efeito do ativo + efeito cambial − taxas = saldo final`.
+
+O painel não calcula TWR ou MWR, não estima impostos e não oferece recomendações de investimento. Quando faltam dados necessários, a interface informa que não foi possível calcular.
+
+## Arquivos do projeto
+
+- `data/dados.json`: dados consumidos pela interface.
+- `data/movimentos.csv`: registros sintéticos de aportes, resgates e taxas, com IDs.
+- `data/mercado.csv`: cotações sintéticas mensais do ativo e do dólar.
+- `data/gabarito_mensal.csv`: reconciliação mensal independente dos três perfis.
+- `data/gabarito_independente.xlsx`: planilha independente de conferência, com gabarito, mercado e dicionário.
 - `DICIONARIO.md`: definição das colunas e convenções.
-- `tests/test_reconciliation.py`: testes automáticos de reconciliação, IDs e dados faltantes/duplicados.
+- `tests/test_reconciliation.py`: testes automatizados de reconciliação e integridade dos registros.
 
 ## Acessibilidade
 
-A interface usa estrutura semântica, títulos, cabeçalhos de tabela, rótulos, texto alternativo do gráfico e tabela numérica equivalente. A leitura não depende apenas de cores.
+A página utiliza estrutura semântica, títulos, cabeçalhos de tabela, rótulos, texto alternativo para o gráfico e tabela numérica equivalente. A informação não depende exclusivamente de cores.
