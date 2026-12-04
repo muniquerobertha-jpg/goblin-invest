@@ -24,3 +24,10 @@
 Movimentações são consideradas no fechamento do mês. Para a posição inicial do mês: `efeito_ativo = cotas_abertura × (preço_fim − preço_início) × câmbio_início`; `efeito_câmbio = cotas_abertura × preço_fim × (câmbio_fim − câmbio_início)`. Aportes e resgates ocorrem ao preço e câmbio de fechamento. `resultado_liquido = efeito_ativo + efeito_câmbio`. A reconciliação é `saldo_final = saldo_inicial + aportes − resgates + efeito_ativo + efeito_câmbio − custos`.
 
 As taxas são custos em BRL e são subtraídas uma vez da reconciliação. O gabarito usa os mesmos dados de mercado e movimentos, mas é exportado separadamente para conferência.
+
+
+## Rastreabilidade do resumo
+
+Cada mês em `data/dados.json` contém uma lista `evidence` com os IDs dos registros de `data/movimentos.csv` que sustentam aportes, resgates e taxas daquele período. A interface apresenta esses IDs junto ao resumo mensal. Quando a lista está vazia, isso significa que não houve movimentação de caixa registrada no mês; nesse caso, a variação de mercado é apoiada pelas cotações do mês em `data/mercado.csv`.
+
+A ausência de um ID de movimentação não deve ser interpretada como ausência de variação do ativo ou do câmbio.
