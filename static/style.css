@@ -52,3 +52,7 @@ body.summary-modal-open{overflow:hidden}
 .summary-done{width:100%;border:0;border-radius:12px;background:#ffd900;color:#171717;padding:13px;font:800 14px Manrope;cursor:pointer}
 .summary-done:hover{background:#f1c900}
 @media(max-width:480px){.summary-dialog{padding:21px 16px}.summary-dialog h2{font-size:20px}.summary-modal-description{font-size:13px}}
+
+.evidence-note{font-size:10px;line-height:1.55;color:#666;background:#f7f7f7;border-left:3px solid #ffd900;border-radius:6px;padding:9px 11px;margin:12px 0 0;overflow-wrap:anywhere}
+.summary-modal .evidence-note{margin:14px 0 0}
+@media(max-width:700px){.evidence-note{font-size:10px;line-height:1.6}}
