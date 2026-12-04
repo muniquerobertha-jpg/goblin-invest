@@ -4,3 +4,10 @@
 @media(max-width:390px){.main-nav a{padding:7px 8px;font-size:10px}.metric-content strong{font-size:11px}.story-number{font-size:18px}.glossary-grid{grid-template-columns:1fr}}
 
 .about-panel{margin-top:14px}.about-intro{font-size:14px;font-weight:700;margin:12px 0;color:#333}.about-points{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.about-points div{padding:12px;border:1px solid #eee;border-radius:10px;background:#fafafa}.about-points b,.about-points span{display:block;font-size:11px}.about-points span{color:#666;line-height:1.5;margin-top:5px}.about-disclaimer{font-size:10px;color:#777;margin:12px 0 0}@media(max-width:760px){.about-points{grid-template-columns:1fr}}
+
+/* Enquadramento dos retratos nos cartões */
+.investor-card:nth-child(1) .avatar{object-position:center 42%}
+.investor-card:nth-child(2) .avatar{object-position:center 30%;transform:scale(1.04)}
+.investor-card:nth-child(3) .avatar{object-position:center 32%;transform:scale(1.04)}
+.opening-icon{display:grid;place-items:center;width:42px;height:42px;flex:0 0 42px;color:#171717}
+.opening-icon svg{display:block;width:42px;height:42px}
