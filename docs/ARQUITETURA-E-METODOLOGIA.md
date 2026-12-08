@@ -64,15 +64,21 @@ python -m http.server 8000
 
 Abrir `http://localhost:8000`. O servidor local é necessário para que o navegador carregue os arquivos JSON e CSV.
 
-## Limitações técnicas conhecidas na revisão
+## Revisões aplicadas nesta evolução
 
-- O parser CSV existente usa separação simples por vírgula e precisa ser robustecido para campos entre aspas e vírgulas escapadas.
-- A data exibida no histórico deve derivar do ano real do campo ISO, sem sufixo fixo.
-- A exportação CSV deve respeitar o perfil selecionado ou oferecer explicitamente a escolha entre perfil atual e conjunto completo.
-- O status de reconciliação deve ser visível para o usuário e testável, não apenas calculado internamente.
-- A legenda do gráfico deve evitar sugerir que aumento do saldo equivale a rentabilidade, pois aportes e resgates também alteram o saldo.
-- Acessibilidade deve ser testada em dispositivos pequenos, navegação por teclado e leitores de tela.
-- A demo hospedada deve ser aberta em janela anônima para confirmar que não exige login, instalação ou permissões.
+- Parser CSV com suporte a campos entre aspas, aspas duplicadas e vírgulas dentro dos campos.
+- Datas do histórico derivadas do ano real do campo ISO.
+- Exportação CSV limitada ao perfil selecionado, com cabeçalho BOM para melhor compatibilidade com planilhas.
+- Status de reconciliação apresentado de forma visível no resumo mensal.
+- Gráfico em cor neutra e texto explícito de que evolução do saldo não equivale a rentabilidade.
+- Testes automatizados para continuidade mensal, comparação com gabarito independente, totais de movimentações e existência dos IDs de evidência.
+
+## Verificações ainda necessárias
+
+- Revisão manual em celulares de diferentes tamanhos e com leitores de tela.
+- Conferência da experiência completa de exportação CSV e impressão em PDF nos navegadores móveis.
+- Teste manual da demo em janela anônima, incluindo navegação, carregamento dos dados e ausência de exigência de login.
+- Validação com pessoas que não participaram do desenvolvimento. Não declarar teste com usuários ou validação externa sem registrar evidências.
 
 ## Tecnologias e dependências
 
