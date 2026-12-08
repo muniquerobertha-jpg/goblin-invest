@@ -25,7 +25,10 @@ A demo pública está hospedada na Vercel. O arquivo `index.html` é a entrada. 
 - IDs das movimentações e das cotações de início e fim exibidos no resumo mensal e na janela “Ver resumo”.
 - Gráfico de evolução do saldo e tabela numérica equivalente.
 - Histórico de movimentações com identificadores únicos.
-- Exportação dos movimentos em CSV e do extrato em PDF pelo recurso de impressão do navegador.
+- Exportação CSV das movimentações do perfil selecionado, com suporte a campos entre aspas e caracteres especiais.
+- Exportação do extrato do perfil selecionado em PDF pelo recurso de impressão do navegador.
+- Sinalização visível da reconciliação mensal.
+- Gráfico de evolução do saldo com aviso explícito de que saldo não equivale a rentabilidade.
 - Glossário e explicação das convenções utilizadas.
 
 ## Dados, convenções e limitações
@@ -48,7 +51,8 @@ O painel não calcula TWR ou MWR, não estima impostos e não oferece recomenda�
 - `data/gabarito_mensal.csv`: reconciliação mensal independente dos três perfis.
 - `data/gabarito_independente.xlsx`: planilha independente de conferência, com gabarito, mercado e dicionário.
 - `DICIONARIO.md`: definição das colunas e convenções.
-- `tests/test_reconciliation.py`: testes automatizados de reconciliação e integridade dos registros.
+- `tests/test_reconciliation.py`: testes automatizados de reconciliação, continuidade mensal, gabarito independente e integridade/rastreabilidade dos registros.
+- `docs/`: matriz do desafio, arquitetura, roteiro de apresentação e declaração de uso de IA.
 
 ## Acessibilidade
 
