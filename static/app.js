@@ -94,7 +94,20 @@ function renderMonth(p,i){
  $('monthEvidence').dataset.reconciled=String(isConsistent);
  $('monthEvidence').setAttribute('aria-label',(isConsistent?'Reconciliação conferida. ':'Falha na reconciliação. ')+evidenceText(m));
 }function renderTable(p){$('monthlyRows').innerHTML=p.monthly.map(m=>'<tr><td>'+m.label+'</td><td>'+money(m.opening)+'</td><td class="positive">'+money(m.contributions)+'</td><td>'+money(m.withdrawals)+'</td><td class="'+(m.asset_effect<0?'negative':'positive')+'">'+signed(m.asset_effect)+'</td><td class="'+(m.fx_effect<0?'negative':'positive')+'">'+signed(m.fx_effect)+'</td><td class="negative">'+money(m.fees)+'</td><td class="'+(m.net_result<0?'negative':'positive')+'">'+signed(m.net_result)+'</td><td><b>'+money(m.closing)+'</b></td></tr>').join('')}
-function renderRecords(p){const rows=ALL_RECORDS.filter(r=>r.perfil===p.id).sort((a,b)=>b.data.localeCompare(a.data));const visible=showAll?rows:rows.slice(0,5);$('recordRows').innerHTML=visible.length?visible.map(r=>{const label=r.tipo==='aporte'?'Depósito':r.tipo==='resgate'?'Retirada':'Taxa',value=Number(r.valor_brl||0),signedValue=(r.tipo==='resgate'?'−':r.tipo==='taxa'?'−':'+')+money(value);return '<tr><td>'+r.id+'</td><td>'+r.data.slice(8,10)+'/'+r.data.slice(5,7)+'/'+r.data.slice(0,4)+'</td><td>'+label+'</td><td class="'+(r.tipo==='aporte'?'positive':'negative')+'">'+signedValue+'</td></tr>'}).join(''):'<tr><td colspan="4">Nenhuma movimentação neste perfil.</td></tr>';$('recordNote').textContent=rows.length+' registros encontrados no arquivo movimentos.csv. IDs preservados.'}
+
+let monthQuery='',recordQuery='';
+function applyHistoryFilters(){
+ const p=DATA?.investors?.[selected];if(!p)return;
+ const monthRows=p.monthly.filter(m=>m.label.toLowerCase().includes(monthQuery));
+ $('monthlyRows').innerHTML=monthRows.map(m=>'<tr><td>'+m.label+'</td><td>'+money(m.opening)+'</td><td class="positive">'+money(m.contributions)+'</td><td>'+money(m.withdrawals)+'</td><td class="'+(m.asset_effect<0?'negative':'positive')+'">'+signed(m.asset_effect)+'</td><td class="'+(m.fx_effect<0?'negative':'positive')+'">'+signed(m.fx_effect)+'</td><td class="negative">'+money(m.fees)+'</td><td class="'+(m.net_result<0?'negative':'positive')+'">'+signed(m.net_result)+'</td><td><b>'+money(m.closing)+'</b></td></tr>').join('')||'<tr><td colspan="9">Nenhum mês encontrado.</td></tr>';
+ if($('monthCount'))$('monthCount').textContent=monthRows.length+' de '+p.monthly.length+' meses';
+ const rows=ALL_RECORDS.filter(r=>r.perfil===p.id).sort((a,b)=>b.data.localeCompare(a.data)).filter(r=>(r.id+' '+r.data+' '+r.tipo).toLowerCase().includes(recordQuery));
+ const visible=showAll?rows:rows.slice(0,5);
+ $('recordRows').innerHTML=visible.length?visible.map(r=>{const label=r.tipo==='aporte'?'Depósito':r.tipo==='resgate'?'Retirada':'Taxa',value=Number(r.valor_brl||0),sv=(r.tipo==='resgate'||r.tipo==='taxa'?'−':'+')+money(value);return '<tr><td>'+r.id+'</td><td>'+r.data.slice(8,10)+'/'+r.data.slice(5,7)+'/'+r.data.slice(0,4)+'</td><td>'+label+'</td><td class="'+(r.tipo==='aporte'?'positive':'negative')+'">'+sv+'</td></tr>'}).join(''):'<tr><td colspan="4">Nenhum registro encontrado.</td></tr>';
+ if($('recordsCount'))$('recordsCount').textContent=rows.length+' registros';
+ $('recordNote').textContent=rows.length+' registros encontrados no arquivo movimentos.csv. IDs preservados.';
+}
+\nfunction renderRecords(p){const rows=ALL_RECORDS.filter(r=>r.perfil===p.id).sort((a,b)=>b.data.localeCompare(a.data));const visible=showAll?rows:rows.slice(0,5);$('recordRows').innerHTML=visible.length?visible.map(r=>{const label=r.tipo==='aporte'?'Depósito':r.tipo==='resgate'?'Retirada':'Taxa',value=Number(r.valor_brl||0),signedValue=(r.tipo==='resgate'?'−':r.tipo==='taxa'?'−':'+')+money(value);return '<tr><td>'+r.id+'</td><td>'+r.data.slice(8,10)+'/'+r.data.slice(5,7)+'/'+r.data.slice(0,4)+'</td><td>'+label+'</td><td class="'+(r.tipo==='aporte'?'positive':'negative')+'">'+signedValue+'</td></tr>'}).join(''):'<tr><td colspan="4">Nenhuma movimentação neste perfil.</td></tr>';$('recordNote').textContent=rows.length+' registros encontrados no arquivo movimentos.csv. IDs preservados.';applyHistoryFilters()}
 function downloadCsv(){
  const p=DATA.investors[selected],rows=ALL_RECORDS.filter(r=>r.perfil===p.id);
  if(!rows.length){alert('Não há movimentações para exportar neste perfil.');return}
@@ -121,14 +134,14 @@ function downloadPdf(){
  w.document.close();
 }
 
-function initGuidedExperience(){
+function initGuidedExperience(){\n $('monthSearch')?.addEventListener('input',e=>{monthQuery=e.target.value.trim().toLowerCase();applyHistoryFilters()});\n $('recordsSearch')?.addEventListener('input',e=>{recordQuery=e.target.value.trim().toLowerCase();applyHistoryFilters()});
  const welcome=$('welcomeScreen'),start=$('startExperience');
  if(start)start.addEventListener('click',()=>{welcome.classList.add('is-hidden');document.body.classList.remove('welcome-open');document.querySelector('.topbar')?.scrollIntoView({behavior:'smooth'});});
  document.body.classList.add('welcome-open');
  document.querySelectorAll('[data-scroll]').forEach(b=>b.addEventListener('click',()=>{const target=$(b.dataset.scroll);if(target)target.scrollIntoView({behavior:'smooth',block:'start'});document.querySelectorAll('.journey-link').forEach(x=>x.classList.toggle('active',x===b));}));
  const url='https://goblin-invest-git-evolucao-supernova-muniquerobertha-jpg.vercel.app';
  const qr=$('shareQr');if(qr)qr.src='https://api.qrserver.com/v1/create-qr-code/?size=260x260&margin=8&data='+encodeURIComponent(url);
- const panel=$('guidePanel'),launcher=$('guideLauncher');
+ const panel=$('guidePanel'),launcher=$('guideLauncher');\n const guideIntro='Olá! Sou a Lina. Posso ajudar você a entender os números sem confundir movimentação com rentabilidade.';if($('guideMessage'))$('guideMessage').textContent=guideIntro;
  if(launcher)launcher.addEventListener('click',()=>{const open=panel.hidden;panel.hidden=!open;launcher.setAttribute('aria-expanded',String(open));});
  $('closeGuide')?.addEventListener('click',()=>{panel.hidden=true;launcher.setAttribute('aria-expanded','false');});
  const explanations={
