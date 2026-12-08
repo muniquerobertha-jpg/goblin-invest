@@ -144,3 +144,10 @@ main{max-width:1500px;margin:auto}
 #balanceChart [data-month].is-selected{fill:var(--yellow);stroke:#171717;stroke-width:3.5}
 .welcome-preview>strong{font-size:clamp(20px,3vw,29px);letter-spacing:-1px}
 @media(prefers-reduced-motion:reduce){#balanceChart [data-month]{transition:none}}
+
+.guide-avatar-image{object-fit:contain;padding:0;background:#fff;object-position:center}
+.guide-panel-title{display:flex;align-items:center;gap:8px}
+.guide-panel-title img{width:44px;height:44px;object-fit:contain}
+.guide-character{height:112px;display:flex;justify-content:center;align-items:center;margin:5px 0 2px;overflow:hidden}
+.guide-character img{height:100%;max-width:100%;object-fit:contain;object-position:center bottom}
+.guide-panel>p#guideMessage{margin-top:5px}
