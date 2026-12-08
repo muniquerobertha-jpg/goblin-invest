@@ -1,6 +1,6 @@
-const money=v=>new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(v);const signed=v=>(v>0?'+':v<0?'−':'')+money(Math.abs(v));let DATA,selected=0,ALL_RECORDS=[],showAll=false;
+const money=v=>new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(v);const signed=v=>(v>0?'+':v<0?'−':'')+money(Math.abs(v));let DATA,selected=0,ALL_RECORDS=[],ALL_MARKET=[],showAll=false;
 const $=id=>document.getElementById(id);let summaryReturnFocus=null;
-async function init(){try{const r=await fetch('data/dados.json');if(!r.ok)throw Error('dados');DATA=await r.json();try{const csv=await fetch('data/movimentos.csv');if(csv.ok)ALL_RECORDS=parseCsv(await csv.text())}catch(e){}renderCards();selectInvestor(0);$('previousMonth').addEventListener('click',()=>moveMonth(-1));$('nextMonth').addEventListener('click',()=>moveMonth(1));$('downloadCsv').addEventListener('click',()=>{downloadCsv();setGuideMessage('O arquivo CSV reúne as movimentações do perfil selecionado. Os identificadores foram preservados para você conferir a origem de cada lançamento.',false,'prancheta')});$('downloadPdf').addEventListener('click',()=>{downloadPdf();setGuideMessage('O extrato em PDF reúne o resumo, o histórico mensal e os registros de origem. Na impressão, escolha “Salvar como PDF”.',false,'prancheta')});$('recordRows').addEventListener('click',e=>{const trigger=e.target.closest('[data-record-id]');if(trigger)openRecordDetail(trigger.dataset.recordId)});$('monthEvidence').addEventListener('click',e=>{const trigger=e.target.closest('[data-record-id]');if(trigger)openRecordDetail(trigger.dataset.recordId)});document.querySelectorAll('[data-close-record]').forEach(el=>el.addEventListener('click',closeRecordDetail));document.addEventListener('keydown',e=>{if(e.key==='Escape')closeRecordDetail();trapRecordDetailFocus(e)});$('recordDetailCopy')?.addEventListener('click',copyRecordId);$('showAllRecords').addEventListener('click',()=>{showAll=!showAll;$('showAllRecords').textContent=showAll?'Ver menos ›':'Ver todos ›';renderRecords(DATA.investors[selected]);setGuideMessage(showAll?'Agora você está vendo todos os registros deste perfil. Use a busca para localizar um ID, uma data ou um tipo de movimentação.':'Voltei a mostrar os cinco registros mais recentes. Você pode abrir todos novamente quando precisar.',false,'explicando')});}catch(e){document.querySelector('main').innerHTML='<div class="panel"><h2>Não foi possível carregar os dados</h2><p>Confira se a pasta data foi publicada junto com o site.</p></div>';}}
+async function init(){try{const r=await fetch('data/dados.json');if(!r.ok)throw Error('dados');DATA=await r.json();try{const csv=await fetch('data/movimentos.csv');if(csv.ok)ALL_RECORDS=parseCsv(await csv.text())}catch(e){}try{const market=await fetch('data/mercado.csv');if(market.ok)ALL_MARKET=parseCsv(await market.text())}catch(e){}renderCards();selectInvestor(0);$('previousMonth').addEventListener('click',()=>moveMonth(-1));$('nextMonth').addEventListener('click',()=>moveMonth(1));$('downloadCsv').addEventListener('click',()=>{downloadCsv();setGuideMessage('O arquivo CSV reúne as movimentações do perfil selecionado. Os identificadores foram preservados para você conferir a origem de cada lançamento.',false,'prancheta')});$('downloadPdf').addEventListener('click',()=>{downloadPdf();setGuideMessage('O extrato em PDF reúne o resumo, o histórico mensal e os registros de origem. Na impressão, escolha “Salvar como PDF”.',false,'prancheta')});$('recordRows').addEventListener('click',e=>{const trigger=e.target.closest('[data-record-id]');if(trigger)openRecordDetail(trigger.dataset.recordId)});$('monthEvidence').addEventListener('click',e=>{const trigger=e.target.closest('[data-record-id]');if(trigger)openRecordDetail(trigger.dataset.recordId)});$('monthEvidence').addEventListener('click',e=>{const trigger=e.target.closest('[data-market-id]');if(trigger)openMarketDetail(trigger.dataset.marketId)});document.querySelectorAll('[data-close-market]').forEach(el=>el.addEventListener('click',closeMarketDetail));$('marketDetailCopy')?.addEventListener('click',copyMarketId);document.querySelectorAll('[data-close-record]').forEach(el=>el.addEventListener('click',closeRecordDetail));document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeRecordDetail();closeMarketDetail()}trapRecordDetailFocus(e);trapMarketDetailFocus(e)});$('recordDetailCopy')?.addEventListener('click',copyRecordId);$('showAllRecords').addEventListener('click',()=>{showAll=!showAll;$('showAllRecords').textContent=showAll?'Ver menos ›':'Ver todos ›';renderRecords(DATA.investors[selected]);setGuideMessage(showAll?'Agora você está vendo todos os registros deste perfil. Use a busca para localizar um ID, uma data ou um tipo de movimentação.':'Voltei a mostrar os cinco registros mais recentes. Você pode abrir todos novamente quando precisar.',false,'explicando')});}catch(e){document.querySelector('main').innerHTML='<div class="panel"><h2>Não foi possível carregar os dados</h2><p>Confira se a pasta data foi publicada junto com o site.</p></div>';}}
 function parseCsv(text){
  const rows=[];let row=[],field='',quoted=false;
  text=String(text??'').replace(/^\uFEFF/,'');
@@ -35,7 +35,7 @@ function evidenceHtml(m){
  const movementIds=Array.isArray(m.evidence)?m.evidence:[];
  const marketIds=Array.isArray(m.market_evidence)?m.market_evidence:[];
  const movements=movementIds.length?'Movimentações: '+movementIds.map(id=>'<button type="button" class="evidence-link" data-record-id="'+id+'">'+id+'</button>').join(' · '):'Sem depósitos, retiradas ou taxas registrados neste mês.';
- const market=marketIds.length?'Cotações do ativo e do dólar: '+marketIds.map(id=>'<span class="evidence-market-id">'+id+'</span>').join(' · '):'IDs de cotação não informados.';
+ const market=marketIds.length?'Cotações do ativo e do dólar: '+marketIds.map(id=>'<button type="button" class="evidence-market-link" data-market-id="'+id+'">'+id+'</button>').join(' · '):'IDs de cotação não informados.';
  return '<span>'+movements+'</span><span>'+market+'</span>';
 }
 function monthExplanation(m){
@@ -163,6 +163,40 @@ function applyHistoryFilters(){
  $('recordNote').textContent=rows.length+' registros encontrados no arquivo movimentos.csv. IDs preservados.';
 }
 
+let marketDetailReturnFocus=null;
+function openMarketDetail(id){
+ const row=ALL_MARKET.find(r=>r.id===id);if(!row)return;
+ const modal=$('marketDetailModal');if(!modal)return;
+ marketDetailReturnFocus=document.activeElement;
+ const fmt=(v,d=4)=>Number(v||0).toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
+ $('marketDetailTitle').textContent=row.rotulo||row.mes;
+ $('marketDetailMeta').textContent=(row.mes||'')+' · '+row.id;
+ $('marketDetailPrice').textContent='US$ '+fmt(row.preco_ativo_usd,2);
+ $('marketDetailFx').textContent='R$ '+fmt(row.cambio_brl_por_usd,4);
+ $('marketDetailCopy').dataset.marketId=row.id;
+ $('marketDetailCopyStatus').textContent='';
+ modal.hidden=false;
+ $('marketDetailClose').focus();
+}
+function closeMarketDetail(){
+ const modal=$('marketDetailModal');
+ if(modal&&!modal.hidden){modal.hidden=true;if(marketDetailReturnFocus?.isConnected)marketDetailReturnFocus.focus();marketDetailReturnFocus=null}
+}
+async function copyMarketId(){
+ const id=$('marketDetailCopy')?.dataset.marketId;if(!id)return;
+ const status=$('marketDetailCopyStatus');
+ try{await navigator.clipboard.writeText(id);status.textContent='Identificador copiado.'}
+ catch(error){status.textContent='Não foi possível copiar automaticamente.'}
+}
+function trapMarketDetailFocus(event){
+ const modal=$('marketDetailModal');if(modal?.hidden||event.key!=='Tab')return;
+ const dialog=modal.querySelector('.market-detail-dialog');
+ const focusable=[...dialog.querySelectorAll('button:not([disabled]),[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')];
+ if(!focusable.length){event.preventDefault();dialog.focus();return}
+ const first=focusable[0],last=focusable[focusable.length-1];
+ if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus()}
+ else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus()}
+}
 let recordDetailReturnFocus=null;
 function openRecordDetail(id){
  const record=ALL_RECORDS.find(r=>r.id===id&&r.perfil===DATA.investors[selected].id);

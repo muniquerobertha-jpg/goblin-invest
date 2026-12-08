@@ -61,7 +61,20 @@
 </div>
 <div class="about-links"><a href="https://github.com/muniquerobertha-jpg/goblin-invest" target="_blank" rel="noopener noreferrer">Repositório público no GitHub</a><a href="https://github.com/muniquerobertha-jpg/goblin-invest/tree/evolucao-supernova/docs" target="_blank" rel="noopener noreferrer">Documentação técnica</a><a href="https://github.com/muniquerobertha-jpg/goblin-invest/blob/evolucao-supernova/docs/MATRIZ-EDITAL-D3.md" target="_blank" rel="noopener noreferrer">Matriz de requisitos D-3</a></div>
 <p class="about-disclaimer">Projeto educacional. Todos os dados são fictícios. O Goblin Invest não oferece recomendações de investimento.</p></section><footer><div class="footer-brand"><img class="footer-logo" src="static/goblin-logo.webp" alt="Goblin Invest"><b>GOBLIN INVEST</b></div><p>Projeto educacional · Dados 100% fictícios · Dezembro/2025 a novembro/2026.</p></footer>
-</section></main></div><div class="record-detail-modal" id="recordDetailModal" hidden>
+</section></main></div><div class="market-detail-modal" id="marketDetailModal" hidden>
+<div class="market-detail-backdrop" data-close-market></div>
+<section class="market-detail-dialog" role="dialog" aria-modal="true" aria-labelledby="marketDetailTitle" tabindex="-1">
+<button class="market-detail-close" id="marketDetailClose" type="button" aria-label="Fechar cotação" data-close-market>×</button>
+<p class="eyebrow">FONTE DE MERCADO</p>
+<h2 id="marketDetailTitle">Cotação histórica</h2>
+<div class="market-detail-meta-row"><p class="market-detail-meta" id="marketDetailMeta"></p><button class="record-detail-copy" id="marketDetailCopy" type="button">Copiar ID</button></div>
+<p class="record-detail-copy-status" id="marketDetailCopyStatus" role="status" aria-live="polite"></p>
+<div class="market-detail-values"><div class="record-detail-field"><span>Preço do ativo</span><b id="marketDetailPrice"></b></div><div class="record-detail-field"><span>Câmbio aplicado</span><b id="marketDetailFx"></b></div></div>
+<p class="record-detail-note">Valores consultados diretamente no arquivo data/mercado.csv. São dados sintéticos da demonstração, não cotações em tempo real.</p>
+<button class="summary-done" type="button" data-close-market>Fechar cotação</button>
+</section>
+</div>
+<div class="record-detail-modal" id="recordDetailModal" hidden>
 <div class="record-detail-backdrop" data-close-record></div>
 <section class="record-detail-dialog" role="dialog" aria-modal="true" aria-labelledby="recordDetailTitle" tabindex="-1">
 <button class="record-detail-close" id="recordDetailClose" type="button" aria-label="Fechar detalhes" data-close-record>×</button>
