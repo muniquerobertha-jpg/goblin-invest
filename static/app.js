@@ -1,6 +1,6 @@
 const money=v=>new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(v);const signed=v=>(v>0?'+':v<0?'−':'')+money(Math.abs(v));let DATA,selected=0,ALL_RECORDS=[],showAll=false;
 const $=id=>document.getElementById(id);let summaryReturnFocus=null;
-async function init(){try{const r=await fetch('data/dados.json');if(!r.ok)throw Error('dados');DATA=await r.json();try{const csv=await fetch('data/movimentos.csv');if(csv.ok)ALL_RECORDS=parseCsv(await csv.text())}catch(e){}renderCards();selectInvestor(0);$('previousMonth').addEventListener('click',()=>moveMonth(-1));$('nextMonth').addEventListener('click',()=>moveMonth(1));$('downloadCsv').addEventListener('click',()=>{downloadCsv();setGuideMessage('O arquivo CSV reúne as movimentações do perfil selecionado. Os identificadores foram preservados para você conferir a origem de cada lançamento.',false,'prancheta')});$('downloadPdf').addEventListener('click',()=>{downloadPdf();setGuideMessage('O extrato em PDF reúne o resumo, o histórico mensal e os registros de origem. Na impressão, escolha “Salvar como PDF”.',false,'prancheta')});$('recordRows').addEventListener('click',e=>{const trigger=e.target.closest('[data-record-id]');if(trigger)openRecordDetail(trigger.dataset.recordId)});document.querySelectorAll('[data-close-record]').forEach(el=>el.addEventListener('click',closeRecordDetail));document.addEventListener('keydown',e=>{if(e.key==='Escape')closeRecordDetail();trapRecordDetailFocus(e)});$('recordDetailCopy')?.addEventListener('click',copyRecordId);$('showAllRecords').addEventListener('click',()=>{showAll=!showAll;$('showAllRecords').textContent=showAll?'Ver menos ›':'Ver todos ›';renderRecords(DATA.investors[selected]);setGuideMessage(showAll?'Agora você está vendo todos os registros deste perfil. Use a busca para localizar um ID, uma data ou um tipo de movimentação.':'Voltei a mostrar os cinco registros mais recentes. Você pode abrir todos novamente quando precisar.',false,'explicando')});}catch(e){document.querySelector('main').innerHTML='<div class="panel"><h2>Não foi possível carregar os dados</h2><p>Confira se a pasta data foi publicada junto com o site.</p></div>';}}
+async function init(){try{const r=await fetch('data/dados.json');if(!r.ok)throw Error('dados');DATA=await r.json();try{const csv=await fetch('data/movimentos.csv');if(csv.ok)ALL_RECORDS=parseCsv(await csv.text())}catch(e){}renderCards();selectInvestor(0);$('previousMonth').addEventListener('click',()=>moveMonth(-1));$('nextMonth').addEventListener('click',()=>moveMonth(1));$('downloadCsv').addEventListener('click',()=>{downloadCsv();setGuideMessage('O arquivo CSV reúne as movimentações do perfil selecionado. Os identificadores foram preservados para você conferir a origem de cada lançamento.',false,'prancheta')});$('downloadPdf').addEventListener('click',()=>{downloadPdf();setGuideMessage('O extrato em PDF reúne o resumo, o histórico mensal e os registros de origem. Na impressão, escolha “Salvar como PDF”.',false,'prancheta')});$('recordRows').addEventListener('click',e=>{const trigger=e.target.closest('[data-record-id]');if(trigger)openRecordDetail(trigger.dataset.recordId)});$('monthEvidence').addEventListener('click',e=>{const trigger=e.target.closest('[data-record-id]');if(trigger)openRecordDetail(trigger.dataset.recordId)});document.querySelectorAll('[data-close-record]').forEach(el=>el.addEventListener('click',closeRecordDetail));document.addEventListener('keydown',e=>{if(e.key==='Escape')closeRecordDetail();trapRecordDetailFocus(e)});$('recordDetailCopy')?.addEventListener('click',copyRecordId);$('showAllRecords').addEventListener('click',()=>{showAll=!showAll;$('showAllRecords').textContent=showAll?'Ver menos ›':'Ver todos ›';renderRecords(DATA.investors[selected]);setGuideMessage(showAll?'Agora você está vendo todos os registros deste perfil. Use a busca para localizar um ID, uma data ou um tipo de movimentação.':'Voltei a mostrar os cinco registros mais recentes. Você pode abrir todos novamente quando precisar.',false,'explicando')});}catch(e){document.querySelector('main').innerHTML='<div class="panel"><h2>Não foi possível carregar os dados</h2><p>Confira se a pasta data foi publicada junto com o site.</p></div>';}}
 function parseCsv(text){
  const rows=[];let row=[],field='',quoted=false;
  text=String(text??'').replace(/^\uFEFF/,'');
@@ -27,9 +27,16 @@ function renderMetrics(p){const last=p.monthly.at(-1),required=['opening','contr
 function evidenceText(m){
  const movementIds=Array.isArray(m.evidence)?m.evidence:[];
  const marketIds=Array.isArray(m.market_evidence)?m.market_evidence:[];
- const movements=movementIds.length?'Movimentações (data/movimentos.csv): '+movementIds.join(' · '):'Sem depósitos, retiradas ou taxas registrados neste mês.';
- const market=marketIds.length?'Cotações do ativo e do dólar (data/mercado.csv): '+marketIds.join(' · '):'IDs de cotação não informados.';
+ const movements=movementIds.length?'Movimentações: '+movementIds.join(' · '):'Sem depósitos, retiradas ou taxas registrados neste mês.';
+ const market=marketIds.length?'Cotações do ativo e do dólar: '+marketIds.join(' · '):'IDs de cotação não informados.';
  return movements+' '+market;
+}
+function evidenceHtml(m){
+ const movementIds=Array.isArray(m.evidence)?m.evidence:[];
+ const marketIds=Array.isArray(m.market_evidence)?m.market_evidence:[];
+ const movements=movementIds.length?'Movimentações: '+movementIds.map(id=>'<button type="button" class="evidence-link" data-record-id="'+id+'">'+id+'</button>').join(' · '):'Sem depósitos, retiradas ou taxas registrados neste mês.';
+ const market=marketIds.length?'Cotações do ativo e do dólar: '+marketIds.map(id=>'<span class="evidence-market-id">'+id+'</span>').join(' · '):'IDs de cotação não informados.';
+ return '<span>'+movements+'</span><span>'+market+'</span>';
 }
 function monthExplanation(m){
  const parts=[];
@@ -136,7 +143,7 @@ function renderMonth(p,i){
  $('storyBreakdown').innerHTML=rows.map(([k,v])=>'<div class="break-item"><span>'+k+'</span><b class="'+(v<0?'negative':v>0?'positive':'')+'">'+signed(v)+'</b></div>').join('');
  const check=m.opening+m.contributions-m.withdrawals+m.asset_effect+m.fx_effect-m.fees;
  const isConsistent=Math.abs(check-m.closing)<.011;
- $('monthEvidence').textContent=evidenceText(m)+' '+(isConsistent?'Reconciliação conferida: os componentes fecham o saldo final.':'Atenção: os componentes não fecham o saldo final.');
+ $('monthEvidence').innerHTML=evidenceHtml(m)+'<span class="evidence-reconciliation">'+(isConsistent?'Reconciliação conferida: os componentes fecham o saldo final.':'Atenção: os componentes não fecham o saldo final.')+'</span>';
  $('monthEvidence').dataset.reconciled=String(isConsistent);
  $('monthEvidence').setAttribute('aria-label',(isConsistent?'Reconciliação conferida. ':'Falha na reconciliação. ')+evidenceText(m));
  linaObserveMonth(p,m,isConsistent);
