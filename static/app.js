@@ -230,7 +230,7 @@ function initGuidedExperience(){
  if(start)start.addEventListener('click',()=>{welcome.classList.add('is-hidden');document.body.classList.remove('welcome-open');document.querySelector('.topbar')?.scrollIntoView({behavior:'smooth'});setGuideMessage('Oi! Eu sou a Lina. Vamos começar? Escolha um perfil e eu vou ajudar você a entender o extrato.',true,'ola');});
  document.body.classList.add('welcome-open');
  document.querySelectorAll('[data-scroll]').forEach(b=>b.addEventListener('click',()=>{const target=$(b.dataset.scroll);if(target)target.scrollIntoView({behavior:'smooth',block:'start'});document.querySelectorAll('.journey-link').forEach(x=>x.classList.toggle('active',x===b));}));
- const url='https://goblin-invest-git-evolucao-supernova-muniquerobertha-jpg.vercel.app';
+ const url='https://goblin-invest.vercel.app';
  const qr=$('shareQr');if(qr)qr.src='https://api.qrserver.com/v1/create-qr-code/?size=260x260&margin=8&data='+encodeURIComponent(url);
  const panel=$('guidePanel'),launcher=$('guideLauncher');
  $('startLinaTour')?.addEventListener('click',startLinaTour);
