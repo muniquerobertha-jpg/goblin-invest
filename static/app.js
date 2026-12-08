@@ -23,8 +23,11 @@ function total(p,k){return p.monthly.reduce((s,m)=>s+(Number.isFinite(m[k])?m[k]
 function renderMetrics(p){const last=p.monthly.at(-1),required=['opening','contributions','withdrawals','asset_effect','fx_effect','fees','net_result','closing'];const complete=p.monthly.length===12&&p.monthly.every(m=>required.every(k=>Number.isFinite(m[k])));if(!complete){$('metrics').innerHTML='<div class="metric"><b>Não foi possível calcular</b><span>Faltam informações neste perfil.</span></div>';return;}const items=[['1','Quanto dinheiro tenho?',money(last.closing),'wallet'],['2','Quanto depositei?',money(total(p,'contributions')),'deposit'],['3','Quanto retirei?',money(total(p,'withdrawals')),'withdraw'],['4','Quanto ganhei ou perdi?',signed(total(p,'net_result')),'result'],['5','Quanto paguei de taxas?',money(total(p,'fees')),'fees'],['6','Por que meu saldo mudou?','Ver resumo','why']];$('metrics').innerHTML=items.map(x=>'<article class="metric"><span class="metric-number">'+x[0]+'</span><div class="metric-content"><b>'+x[1]+'</b><strong class="'+(x[3]==='result'?(total(p,'net_result')<0?'negative':'positive'):'')+'">'+x[2]+'</strong></div></article>').join('');const why=document.querySelector('.metric:last-child');if(why)why.addEventListener('click',openSummaryPopup)}
 
 function evidenceText(m){
- const ids=Array.isArray(m.evidence)?m.evidence:[];
- return ids.length?'Registros de origem (movimentos.csv): '+ids.join(' · '):'Sem depósitos, retiradas ou taxas registrados neste mês. Cotações do ativo e do dólar: data/mercado.csv ('+m.month+').';
+ const movementIds=Array.isArray(m.evidence)?m.evidence:[];
+ const marketIds=Array.isArray(m.market_evidence)?m.market_evidence:[];
+ const movements=movementIds.length?'Movimentações (data/movimentos.csv): '+movementIds.join(' · '):'Sem depósitos, retiradas ou taxas registrados neste mês.';
+ const market=marketIds.length?'Cotações do ativo e do dólar (data/mercado.csv): '+marketIds.join(' · '):'IDs de cotação não informados.';
+ return movements+' '+market;
 }
 function monthExplanation(m){
  const parts=[];
