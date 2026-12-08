@@ -56,3 +56,11 @@ body.summary-modal-open{overflow:hidden}
 .evidence-note{font-size:10px;line-height:1.55;color:#666;background:#f7f7f7;border-left:3px solid #ffd900;border-radius:6px;padding:9px 11px;margin:12px 0 0;overflow-wrap:anywhere}
 .summary-modal .evidence-note{margin:14px 0 0}
 @media(max-width:700px){.evidence-note{font-size:10px;line-height:1.6}}
+
+/* Acessibilidade: foco visível e respeito à preferência por menos movimento */
+:where(a,button,select,[tabindex]):focus-visible{outline:3px solid #b18d00;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+.about-links{display:flex;flex-wrap:wrap;gap:9px;margin:16px 0 4px}
+.about-links a{display:inline-flex;align-items:center;min-height:38px;padding:8px 12px;border:1px solid #777;border-radius:9px;color:#ffd900;font-size:11px;font-weight:800;text-decoration:none}
+.about-links a:hover{background:#333;border-color:#ffd900;text-decoration:underline}
+@media(max-width:480px){.about-links{display:grid;grid-template-columns:1fr}.about-links a{width:100%;justify-content:center;text-align:center}}
