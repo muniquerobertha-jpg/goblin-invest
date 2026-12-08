@@ -120,4 +120,24 @@ function downloadPdf(){
  <script>window.onload=()=>{window.focus();window.print()}<\/script></body></html>`);
  w.document.close();
 }
+
+function initGuidedExperience(){
+ const welcome=$('welcomeScreen'),start=$('startExperience');
+ if(start)start.addEventListener('click',()=>{welcome.classList.add('is-hidden');document.body.classList.remove('welcome-open');document.querySelector('.topbar')?.scrollIntoView({behavior:'smooth'});});
+ document.body.classList.add('welcome-open');
+ document.querySelectorAll('[data-scroll]').forEach(b=>b.addEventListener('click',()=>{const target=$(b.dataset.scroll);if(target)target.scrollIntoView({behavior:'smooth',block:'start'});document.querySelectorAll('.journey-link').forEach(x=>x.classList.toggle('active',x===b));}));
+ const url='https://goblin-invest-git-evolucao-supernova-muniquerobertha-jpg.vercel.app';
+ const qr=$('shareQr');if(qr)qr.src='https://api.qrserver.com/v1/create-qr-code/?size=260x260&margin=8&data='+encodeURIComponent(url);
+ const panel=$('guidePanel'),launcher=$('guideLauncher');
+ if(launcher)launcher.addEventListener('click',()=>{const open=panel.hidden;panel.hidden=!open;launcher.setAttribute('aria-expanded',String(open));});
+ $('closeGuide')?.addEventListener('click',()=>{panel.hidden=true;launcher.setAttribute('aria-expanded','false');});
+ const explanations={
+  balance:()=>{const p=DATA?.investors?.[selected],m=p?.monthly?.[Number($('monthSelect')?.value)||0];return m?'Em '+m.label+', seu saldo começou em '+money(m.opening)+' e terminou em '+money(m.closing)+'. A diferença considera depósitos, retiradas, investimento, dólar e taxas. Veja a decomposição no quadro “Resumo do mês”.':'Selecione um perfil para eu explicar a evolução do saldo.';},
+  difference:()=>'Não. Depósito é dinheiro que você acrescentou ao investimento. Ele aumenta o saldo, mas não é lucro. O resultado do investimento vem dos efeitos do ativo e do câmbio, descontadas as taxas.',
+  sources:()=>{const p=DATA?.investors?.[selected],m=p?.monthly?.[Number($('monthSelect')?.value)||0];return m?'Os IDs exibidos no resumo apontam para os registros de movimentações e para as cotações usadas no cálculo. Você também pode consultar a tabela de registros e baixar o CSV.':'Escolha um perfil para consultar os registros que sustentam os números.';}
+ };
+ document.querySelectorAll('[data-guide]').forEach(b=>b.addEventListener('click',()=>{$('guideMessage').textContent=explanations[b.dataset.guide]();}));
+}
+
 init();
+initGuidedExperience();
