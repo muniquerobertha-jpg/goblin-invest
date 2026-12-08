@@ -36,7 +36,7 @@ function monthExplanation(m){
  if(m.fx_effect<0)parts.push('a variação do dólar reduziu o valor em reais');
  else if(m.fx_effect>0)parts.push('a variação do dólar aumentou o valor em reais');
  if(m.market_result<0)return 'O resultado do investimento foi negativo porque '+(parts.join(', enquanto ')||'os efeitos de mercado foram negativos')+'. Depósitos não são lucro e retiradas não são prejuízo.';
- if(m.market_result>0)return 'O resultado do investimento foi positivo: '+(parts.join(' e ')||'os variações de mercado foram favoráveis')+'. Depósitos não são lucro e retiradas não são prejuízo.';
+ if(m.market_result>0)return 'O resultado do investimento foi positivo: '+(parts.join(' e ')||'as variações de mercado foram favoráveis')+'. Depósitos não são lucro e retiradas não são prejuízo.';
  return 'Neste mês, o investimento e o dólar não produziram ganho ou perda de mercado. Depósitos e retiradas são movimentações do seu dinheiro, não rentabilidade.';
 }
 function openSummaryPopup(){
