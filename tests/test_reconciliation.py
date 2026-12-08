@@ -82,4 +82,21 @@ class TestGoblinInvest(unittest.TestCase):
     expected={r['id'] for r in self.moves if r['perfil']==profile['id'] and r['data'][:7]==month['month']}
     self.assertEqual(set(month['evidence']),expected)
 
+def test_market_and_net_results_reconcile(self):
+  for profile in self.data['investors']:
+   for month in profile['monthly']:
+    self.assertAlmostEqual(month['asset_effect']+month['fx_effect'],month['market_result'],places=2)
+    self.assertAlmostEqual(month['market_result']-month['fees'],month['net_result'],places=2)
+ def test_market_evidence_matches_month_and_previous_month(self):
+  with (ROOT/'data/mercado.csv').open(encoding='utf-8-sig',newline='') as f:
+   market={r['id']:r for r in csv.DictReader(f)}
+  for profile in self.data['investors']:
+   for index,month in enumerate(profile['monthly']):
+    expected={f"MKT-{month['month']}"}
+    if index:
+     expected.add(f"MKT-{profile['monthly'][index-1]['month']}")
+    self.assertEqual(set(month['market_evidence']),expected)
+    for evidence_id in expected:
+     self.assertIn(evidence_id,market)
+
 if __name__=='__main__': unittest.main()
