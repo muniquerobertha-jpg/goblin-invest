@@ -1,6 +1,6 @@
 const money=v=>new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(v);const signed=v=>(v>0?'+':v<0?'−':'')+money(Math.abs(v));let DATA,selected=0,ALL_RECORDS=[],showAll=false;
 const $=id=>document.getElementById(id);let summaryReturnFocus=null;
-async function init(){try{const r=await fetch('data/dados.json');if(!r.ok)throw Error('dados');DATA=await r.json();try{const csv=await fetch('data/movimentos.csv');if(csv.ok)ALL_RECORDS=parseCsv(await csv.text())}catch(e){}renderCards();selectInvestor(0);$('previousMonth').addEventListener('click',()=>moveMonth(-1));$('nextMonth').addEventListener('click',()=>moveMonth(1));$('downloadCsv').addEventListener('click',()=>{downloadCsv();setGuideMessage('O arquivo CSV reúne as movimentações do perfil selecionado. Os identificadores foram preservados para você conferir a origem de cada lançamento.',false,'prancheta')});$('downloadPdf').addEventListener('click',()=>{downloadPdf();setGuideMessage('O extrato em PDF reúne o resumo, o histórico mensal e os registros de origem. Na impressão, escolha “Salvar como PDF”.',false,'prancheta')});$('recordRows').addEventListener('click',e=>{const trigger=e.target.closest('[data-record-id]');if(trigger)openRecordDetail(trigger.dataset.recordId)});document.querySelectorAll('[data-close-record]').forEach(el=>el.addEventListener('click',closeRecordDetail));document.addEventListener('keydown',e=>{if(e.key==='Escape')closeRecordDetail()});$('showAllRecords').addEventListener('click',()=>{showAll=!showAll;$('showAllRecords').textContent=showAll?'Ver menos ›':'Ver todos ›';renderRecords(DATA.investors[selected]);setGuideMessage(showAll?'Agora você está vendo todos os registros deste perfil. Use a busca para localizar um ID, uma data ou um tipo de movimentação.':'Voltei a mostrar os cinco registros mais recentes. Você pode abrir todos novamente quando precisar.',false,'explicando')});}catch(e){document.querySelector('main').innerHTML='<div class="panel"><h2>Não foi possível carregar os dados</h2><p>Confira se a pasta data foi publicada junto com o site.</p></div>';}}
+async function init(){try{const r=await fetch('data/dados.json');if(!r.ok)throw Error('dados');DATA=await r.json();try{const csv=await fetch('data/movimentos.csv');if(csv.ok)ALL_RECORDS=parseCsv(await csv.text())}catch(e){}renderCards();selectInvestor(0);$('previousMonth').addEventListener('click',()=>moveMonth(-1));$('nextMonth').addEventListener('click',()=>moveMonth(1));$('downloadCsv').addEventListener('click',()=>{downloadCsv();setGuideMessage('O arquivo CSV reúne as movimentações do perfil selecionado. Os identificadores foram preservados para você conferir a origem de cada lançamento.',false,'prancheta')});$('downloadPdf').addEventListener('click',()=>{downloadPdf();setGuideMessage('O extrato em PDF reúne o resumo, o histórico mensal e os registros de origem. Na impressão, escolha “Salvar como PDF”.',false,'prancheta')});$('recordRows').addEventListener('click',e=>{const trigger=e.target.closest('[data-record-id]');if(trigger)openRecordDetail(trigger.dataset.recordId)});document.querySelectorAll('[data-close-record]').forEach(el=>el.addEventListener('click',closeRecordDetail));document.addEventListener('keydown',e=>{if(e.key==='Escape')closeRecordDetail();trapRecordDetailFocus(e)});$('recordDetailCopy')?.addEventListener('click',copyRecordId);$('showAllRecords').addEventListener('click',()=>{showAll=!showAll;$('showAllRecords').textContent=showAll?'Ver menos ›':'Ver todos ›';renderRecords(DATA.investors[selected]);setGuideMessage(showAll?'Agora você está vendo todos os registros deste perfil. Use a busca para localizar um ID, uma data ou um tipo de movimentação.':'Voltei a mostrar os cinco registros mais recentes. Você pode abrir todos novamente quando precisar.',false,'explicando')});}catch(e){document.querySelector('main').innerHTML='<div class="panel"><h2>Não foi possível carregar os dados</h2><p>Confira se a pasta data foi publicada junto com o site.</p></div>';}}
 function parseCsv(text){
  const rows=[];let row=[],field='',quoted=false;
  text=String(text??'').replace(/^\uFEFF/,'');
@@ -156,10 +156,12 @@ function applyHistoryFilters(){
  $('recordNote').textContent=rows.length+' registros encontrados no arquivo movimentos.csv. IDs preservados.';
 }
 
+let recordDetailReturnFocus=null;
 function openRecordDetail(id){
  const record=ALL_RECORDS.find(r=>r.id===id&&r.perfil===DATA.investors[selected].id);
  if(!record)return;
  const modal=$('recordDetailModal');if(!modal)return;
+ recordDetailReturnFocus=document.activeElement;
  const label=record.tipo==='aporte'?'Depósito':record.tipo==='resgate'?'Retirada':'Taxa';
  const fmtNumber=(v,d=2)=>Number(v||0).toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
  const fmtMoney=v=>money(Number(v||0));
@@ -178,10 +180,30 @@ function openRecordDetail(id){
  ];
  $('recordDetailFields').innerHTML=details.map(([k,v])=>'<div class="record-detail-field"><span>'+k+'</span><b>'+v+'</b></div>').join('');
  $('recordDetailNote').textContent='Este lançamento foi consultado diretamente no arquivo de movimentações. O identificador permite localizar a linha original no CSV.';
+ $('recordDetailCopy').dataset.recordId=record.id;
+ $('recordDetailCopyStatus').textContent='';
  modal.hidden=false;
  $('recordDetailClose').focus();
 }
-function closeRecordDetail(){const modal=$('recordDetailModal');if(modal&&!modal.hidden)modal.hidden=true}
+function closeRecordDetail(){
+ const modal=$('recordDetailModal');
+ if(modal&&!modal.hidden){modal.hidden=true;if(recordDetailReturnFocus?.isConnected)recordDetailReturnFocus.focus();recordDetailReturnFocus=null}
+}
+async function copyRecordId(){
+ const id=$('recordDetailCopy')?.dataset.recordId;if(!id)return;
+ const status=$('recordDetailCopyStatus');
+ try{await navigator.clipboard.writeText(id);status.textContent='Identificador copiado.'}
+ catch(error){status.textContent='Não foi possível copiar automaticamente. Selecione o identificador acima.'}
+}
+function trapRecordDetailFocus(event){
+ const modal=$('recordDetailModal');if(modal?.hidden||event.key!=='Tab')return;
+ const dialog=modal.querySelector('.record-detail-dialog');
+ const focusable=[...dialog.querySelectorAll('button:not([disabled]),[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')];
+ if(!focusable.length){event.preventDefault();dialog.focus();return}
+ const first=focusable[0],last=focusable[focusable.length-1];
+ if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus()}
+ else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus()}
+}
 function renderRecords(p){const rows=ALL_RECORDS.filter(r=>r.perfil===p.id).sort((a,b)=>b.data.localeCompare(a.data));const visible=showAll?rows:rows.slice(0,5);$('recordRows').innerHTML=visible.length?visible.map(r=>{const label=r.tipo==='aporte'?'Depósito':r.tipo==='resgate'?'Retirada':'Taxa',value=Number(r.valor_brl||0),signedValue=(r.tipo==='resgate'?'−':r.tipo==='taxa'?'−':'+')+money(value);return '<tr><td>'+r.id+'</td><td>'+r.data.slice(8,10)+'/'+r.data.slice(5,7)+'/'+r.data.slice(0,4)+'</td><td>'+label+'</td><td class="'+(r.tipo==='aporte'?'positive':'negative')+'">'+signedValue+'</td></tr>'}).join(''):'<tr><td colspan="4">Nenhuma movimentação neste perfil.</td></tr>';$('recordNote').textContent=rows.length+' registros encontrados no arquivo movimentos.csv. IDs preservados.';applyHistoryFilters()}
 function downloadCsv(){
  const p=DATA.investors[selected],rows=ALL_RECORDS.filter(r=>r.perfil===p.id);
