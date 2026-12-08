@@ -1,5 +1,5 @@
 const money=v=>new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(v);const signed=v=>(v>0?'+':v<0?'−':'')+money(Math.abs(v));let DATA,selected=0,ALL_RECORDS=[],showAll=false;
-const $=id=>document.getElementById(id);
+const $=id=>document.getElementById(id);let summaryReturnFocus=null;
 async function init(){try{const r=await fetch('data/dados.json');if(!r.ok)throw Error('dados');DATA=await r.json();try{const csv=await fetch('data/movimentos.csv');if(csv.ok)ALL_RECORDS=parseCsv(await csv.text())}catch(e){}renderCards();selectInvestor(0);$('downloadCsv').addEventListener('click',()=>{downloadCsv();setGuideMessage('O arquivo CSV reúne as movimentações do perfil selecionado. Os identificadores foram preservados para você conferir a origem de cada lançamento.',false,'prancheta')});$('downloadPdf').addEventListener('click',()=>{downloadPdf();setGuideMessage('O extrato em PDF reúne o resumo, o histórico mensal e os registros de origem. Na impressão, escolha “Salvar como PDF”.',false,'prancheta')});$('showAllRecords').addEventListener('click',()=>{showAll=!showAll;$('showAllRecords').textContent=showAll?'Ver menos ›':'Ver todos ›';renderRecords(DATA.investors[selected]);setGuideMessage(showAll?'Agora você está vendo todos os registros deste perfil. Use a busca para localizar um ID, uma data ou um tipo de movimentação.':'Voltei a mostrar os cinco registros mais recentes. Você pode abrir todos novamente quando precisar.',false,'explicando')});}catch(e){document.querySelector('main').innerHTML='<div class="panel"><h2>Não foi possível carregar os dados</h2><p>Confira se a pasta data foi publicada junto com o site.</p></div>';}}
 function parseCsv(text){
  const rows=[];let row=[],field='',quoted=false;
@@ -42,6 +42,7 @@ function monthExplanation(m){
 function openSummaryPopup(){
  const p=DATA.investors[selected],i=Number($('monthSelect').value),m=p.monthly[i];
  const modal=$('summaryModal');
+ summaryReturnFocus=document.activeElement;
  if(!m||!['opening','contributions','withdrawals','asset_effect','fx_effect','fees','net_result','closing','market_result'].every(k=>Number.isFinite(m[k]))){
   $('summaryModalMeta').textContent=p.name;
   $('summaryModalDescription').textContent='Não há informações suficientes para explicar este mês.';
@@ -65,11 +66,25 @@ function closeSummaryPopup(){
  if(!modal||modal.hidden)return;
  modal.hidden=true;
  document.body.classList.remove('summary-modal-open');
- const trigger=document.querySelector('.metric:last-child');
- if(trigger)trigger.focus();
+ const trigger=summaryReturnFocus;
+ summaryReturnFocus=null;
+ if(trigger&&trigger.isConnected)trigger.focus();
 }
 document.addEventListener('click',e=>{if(e.target.closest('[data-close-summary]'))closeSummaryPopup()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSummaryPopup()});
+document.addEventListener('keydown',e=>{
+ const modal=$('summaryModal');
+ if(modal&&!modal.hidden){
+  if(e.key==='Escape'){e.preventDefault();closeSummaryPopup();return;}
+  if(e.key==='Tab'){
+   const dialog=modal.querySelector('.summary-dialog');
+   const items=[...dialog.querySelectorAll('button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),[tabindex]:not([tabindex="-1"])')].filter(el=>el.offsetParent!==null);
+   if(!items.length){e.preventDefault();dialog.focus();return;}
+   const first=items[0],last=items[items.length-1];
+   if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+   else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+  }
+ }
+});
 function renderChart(p){const data=p.monthly;if(data.length!==12||data.some(m=>!Number.isFinite(m.closing))){$('balanceChart').innerHTML='<text x="30" y="80">Não foi possível calcular: faltam dados.</text>';return;}const vals=data.map(m=>m.closing),min=Math.min(...vals,data[0].opening)*.96,max=Math.max(...vals,data[0].opening)*1.04,range=max-min||1,x=i=>55+i*(660/11),y=v=>225-(v-min)/range*185;let grid='';for(let i=0;i<4;i++){const v=min+range*i/3,yy=y(v);grid+='<line x1="48" y1="'+yy+'" x2="730" y2="'+yy+'" stroke="#e9e9e9"/><text x="42" y="'+(yy+4)+'" text-anchor="end" fill="#777" font-size="10">'+Math.round(v/1000)+' mil</text>'}let segments='';data.slice(1).forEach((m,i)=>{const prev=data[i];segments+='<line x1="'+x(i)+'" y1="'+y(prev.closing)+'" x2="'+x(i+1)+'" y2="'+y(m.closing)+'" stroke="#171717" stroke-width="3.5"/>'});const dots=data.map((m,i)=>'<circle data-month="'+i+'" cx="'+x(i)+'" cy="'+y(m.closing)+'" r="5" fill="white" stroke="#171717" stroke-width="3" tabindex="0" role="button" aria-label="Ver resumo de '+m.label+'"><title>'+m.label+': '+money(m.closing)+' · selecionar mês</title></circle><text x="'+x(i)+'" y="252" text-anchor="middle" fill="#555" font-size="10">'+m.label.split('/')[0]+'</text>').join('');$('balanceChart').innerHTML='<title id="chartTitle">Saldo de '+p.name+' ao longo de 12 meses</title><desc id="chartDesc">Saldo inicial '+money(data[0].opening)+' e saldos finais mensais. O saldo inclui aportes, retiradas, efeitos de mercado e taxas; não representa rentabilidade.</desc>'+grid+'<line x1="48" y1="'+y(data[0].opening)+'" x2="730" y2="'+y(data[0].opening)+'" stroke="#888" stroke-dasharray="5 5"/>'+segments+dots;$('chartAlt').textContent='Começou com '+money(data[0].opening)+' e terminou com '+money(data[11].closing)+'. O saldo inclui aportes, retiradas, efeitos de mercado e taxas, portanto não representa rentabilidade. Consulte os valores exatos na tabela.'}
 function renderMonth(p,i){
  document.querySelectorAll('#balanceChart [data-month]').forEach(point=>{point.classList.toggle('is-selected',Number(point.dataset.month)===i);point.setAttribute('aria-pressed',String(Number(point.dataset.month)===i))});
