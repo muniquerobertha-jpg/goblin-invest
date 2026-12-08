@@ -38,4 +38,48 @@ class TestGoblinInvest(unittest.TestCase):
   self.assertTrue(ids_are_valid(self.moves))
   missing=ids[1:]
   self.assertNotIn(ids[0],missing)
+
+ def test_monthly_sequence_is_continuous(self):
+  for profile in self.data['investors']:
+   months=profile['monthly']
+   self.assertEqual([m['month'] for m in months],sorted(m['month'] for m in months))
+   for previous,current in zip(months,months[1:]):
+    self.assertAlmostEqual(previous['closing'],current['opening'],places=2)
+ def test_gabarito_matches_application_data(self):
+  expected={(r['perfil'],r['mes']):r for r in self.key}
+  for profile in self.data['investors']:
+   for month in profile['monthly']:
+    row=expected[(profile['id'],month['month'])]
+    pairs=[('opening','saldo_inicial'),('contributions','aportes'),('withdrawals','resgates'),('asset_effect','efeito_ativo'),('fx_effect','efeito_cambio'),('fees','custos'),('net_result','resultado_liquido'),('closing','saldo_final')]
+    for app_field,key_field in pairs:
+     self.assertAlmostEqual(month[app_field],float(row[key_field]),places=2)
+ def test_cash_movements_match_monthly_totals(self):
+  for profile in self.data['investors']:
+   for month in profile['monthly']:
+    records=[r for r in self.moves if r['perfil']==profile['id'] and r['data'][:7]==month['month']]
+    totals={
+     'contributions':sum(float(r['valor_brl']) for r in records if r['tipo']=='aporte'),
+     'withdrawals':sum(float(r['valor_brl']) for r in records if r['tipo']=='resgate'),
+     'fees':sum(float(r['tarifa']) for r in records if r['tipo']=='taxa')
+    }
+    for field,value in totals.items():
+     self.assertAlmostEqual(month[field],value,places=2)
+ def test_market_evidence_ids_exist(self):
+  with (ROOT/'data/mercado.csv').open(encoding='utf-8-sig',newline='') as f:
+   market=list(csv.DictReader(f))
+  ids={r['id'] for r in market}
+  for profile in self.data['investors']:
+   for month in profile['monthly']:
+    self.assertTrue(month['market_evidence'])
+    for evidence_id in month['market_evidence']:
+     self.assertIn(evidence_id,ids)
+ def test_monthly_evidence_matches_source_records(self):
+  ids={r['id'] for r in self.moves}
+  for profile in self.data['investors']:
+   for month in profile['monthly']:
+    for evidence_id in month['evidence']:
+     self.assertIn(evidence_id,ids)
+    expected={r['id'] for r in self.moves if r['perfil']==profile['id'] and r['data'][:7]==month['month']}
+    self.assertEqual(set(month['evidence']),expected)
+
 if __name__=='__main__': unittest.main()
