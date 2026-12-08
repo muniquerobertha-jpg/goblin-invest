@@ -137,3 +137,10 @@ main{max-width:1500px;margin:auto}
 .guide-panel{animation:guide-in .18s ease-out}
 @keyframes guide-in{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){#balanceChart line,#balanceChart circle,.guide-panel,.guide-launcher{animation:none!important;transition:none!important}}
+
+.journey-hint{margin:-8px 0 18px;padding:10px 13px;border-left:3px solid var(--yellow);background:#fffbea;color:#555;font-size:11px;line-height:1.5}
+#balanceChart [data-month]{cursor:pointer;transition:r .16s ease,fill .16s ease,stroke-width .16s ease}
+#balanceChart [data-month]:hover,#balanceChart [data-month]:focus-visible{r:7;stroke-width:4;outline:none}
+#balanceChart [data-month].is-selected{fill:var(--yellow);stroke:#171717;stroke-width:3.5}
+.welcome-preview>strong{font-size:clamp(20px,3vw,29px);letter-spacing:-1px}
+@media(prefers-reduced-motion:reduce){#balanceChart [data-month]{transition:none}}
