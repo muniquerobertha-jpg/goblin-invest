@@ -168,3 +168,7 @@ main{max-width:1500px;margin:auto}
 #guideLauncherHint{transition:color .18s ease}
 .guide-widget[data-context-state="warning"] #guideLauncherHint{color:#ffd28a}
 @media(prefers-reduced-motion:reduce){#guideLauncherHint{transition:none}}
+
+
+/* Navegação mensal acessível */
+.month-navigation{display:flex;align-items:center;gap:6px;flex-shrink:0}.month-step{width:34px;height:34px;display:grid;place-items:center;border:1px solid #d7d2bd;border-radius:50%;background:#fff;color:#171717;font:700 22px/1 Manrope;cursor:pointer;transition:background .16s ease,border-color .16s ease,transform .16s ease}.month-step:hover:not(:disabled){background:#fff3b0;border-color:#b99b00;transform:translateY(-1px)}.month-step:focus-visible{outline:3px solid #b18d00;outline-offset:2px}.month-step:disabled{opacity:.35;cursor:not-allowed}.month-control select{max-width:142px;min-height:34px}@media(max-width:520px){.story-head{align-items:flex-start;gap:8px}.month-navigation{gap:4px}.month-step{width:30px;height:30px}.month-control select{max-width:118px;padding:7px 8px;font-size:10px}}
