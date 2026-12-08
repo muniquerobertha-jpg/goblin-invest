@@ -9,7 +9,8 @@ function parseCsv(text){
   if(quoted){if(ch==='"'&&next==='"'){field+='"';i++}else if(ch==='"')quoted=false;else field+=ch}
   else if(ch==='"'&&field==='')quoted=true;
   else if(ch===','){row.push(field);field=''}
-  else if(ch==='\n'){row.push(field.replace(/\r$/,''));if(row.some(v=>v!==''))rows.push(row);row=[];field=''}
+  else if(ch==='
+'){row.push(field.replace(/\r$/,''));if(row.some(v=>v!==''))rows.push(row);row=[];field=''}
   else field+=ch;
  }
  if(field!==''||row.length){row.push(field.replace(/\r$/,''));if(row.some(v=>v!==''))rows.push(row)}
@@ -107,12 +108,14 @@ function applyHistoryFilters(){
  if($('recordsCount'))$('recordsCount').textContent=rows.length+' registros';
  $('recordNote').textContent=rows.length+' registros encontrados no arquivo movimentos.csv. IDs preservados.';
 }
-\nfunction renderRecords(p){const rows=ALL_RECORDS.filter(r=>r.perfil===p.id).sort((a,b)=>b.data.localeCompare(a.data));const visible=showAll?rows:rows.slice(0,5);$('recordRows').innerHTML=visible.length?visible.map(r=>{const label=r.tipo==='aporte'?'Depósito':r.tipo==='resgate'?'Retirada':'Taxa',value=Number(r.valor_brl||0),signedValue=(r.tipo==='resgate'?'−':r.tipo==='taxa'?'−':'+')+money(value);return '<tr><td>'+r.id+'</td><td>'+r.data.slice(8,10)+'/'+r.data.slice(5,7)+'/'+r.data.slice(0,4)+'</td><td>'+label+'</td><td class="'+(r.tipo==='aporte'?'positive':'negative')+'">'+signedValue+'</td></tr>'}).join(''):'<tr><td colspan="4">Nenhuma movimentação neste perfil.</td></tr>';$('recordNote').textContent=rows.length+' registros encontrados no arquivo movimentos.csv. IDs preservados.';applyHistoryFilters()}
+
+function renderRecords(p){const rows=ALL_RECORDS.filter(r=>r.perfil===p.id).sort((a,b)=>b.data.localeCompare(a.data));const visible=showAll?rows:rows.slice(0,5);$('recordRows').innerHTML=visible.length?visible.map(r=>{const label=r.tipo==='aporte'?'Depósito':r.tipo==='resgate'?'Retirada':'Taxa',value=Number(r.valor_brl||0),signedValue=(r.tipo==='resgate'?'−':r.tipo==='taxa'?'−':'+')+money(value);return '<tr><td>'+r.id+'</td><td>'+r.data.slice(8,10)+'/'+r.data.slice(5,7)+'/'+r.data.slice(0,4)+'</td><td>'+label+'</td><td class="'+(r.tipo==='aporte'?'positive':'negative')+'">'+signedValue+'</td></tr>'}).join(''):'<tr><td colspan="4">Nenhuma movimentação neste perfil.</td></tr>';$('recordNote').textContent=rows.length+' registros encontrados no arquivo movimentos.csv. IDs preservados.';applyHistoryFilters()}
 function downloadCsv(){
  const p=DATA.investors[selected],rows=ALL_RECORDS.filter(r=>r.perfil===p.id);
  if(!rows.length){alert('Não há movimentações para exportar neste perfil.');return}
  const headers=Object.keys(rows[0]),quote=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
- const csv=[headers.map(quote).join(','),...rows.map(r=>headers.map(h=>quote(r[h])).join(','))].join('\r\n');
+ const csv=[headers.map(quote).join(','),...rows.map(r=>headers.map(h=>quote(r[h])).join(','))].join('\r
+');
  const blob=new Blob(['\uFEFF',csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),link=document.createElement('a');
  link.href=url;link.download='movimentos-'+p.id.toLowerCase()+'.csv';document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
@@ -134,14 +137,17 @@ function downloadPdf(){
  w.document.close();
 }
 
-function initGuidedExperience(){\n $('monthSearch')?.addEventListener('input',e=>{monthQuery=e.target.value.trim().toLowerCase();applyHistoryFilters()});\n $('recordsSearch')?.addEventListener('input',e=>{recordQuery=e.target.value.trim().toLowerCase();applyHistoryFilters()});
+function initGuidedExperience(){
+ $('monthSearch')?.addEventListener('input',e=>{monthQuery=e.target.value.trim().toLowerCase();applyHistoryFilters()});
+ $('recordsSearch')?.addEventListener('input',e=>{recordQuery=e.target.value.trim().toLowerCase();applyHistoryFilters()});
  const welcome=$('welcomeScreen'),start=$('startExperience');
  if(start)start.addEventListener('click',()=>{welcome.classList.add('is-hidden');document.body.classList.remove('welcome-open');document.querySelector('.topbar')?.scrollIntoView({behavior:'smooth'});});
  document.body.classList.add('welcome-open');
  document.querySelectorAll('[data-scroll]').forEach(b=>b.addEventListener('click',()=>{const target=$(b.dataset.scroll);if(target)target.scrollIntoView({behavior:'smooth',block:'start'});document.querySelectorAll('.journey-link').forEach(x=>x.classList.toggle('active',x===b));}));
  const url='https://goblin-invest-git-evolucao-supernova-muniquerobertha-jpg.vercel.app';
  const qr=$('shareQr');if(qr)qr.src='https://api.qrserver.com/v1/create-qr-code/?size=260x260&margin=8&data='+encodeURIComponent(url);
- const panel=$('guidePanel'),launcher=$('guideLauncher');\n const guideIntro='Olá! Sou a Lina. Posso ajudar você a entender os números sem confundir movimentação com rentabilidade.';if($('guideMessage'))$('guideMessage').textContent=guideIntro;
+ const panel=$('guidePanel'),launcher=$('guideLauncher');
+ const guideIntro='Olá! Sou a Lina. Posso ajudar você a entender os números sem confundir movimentação com rentabilidade.';if($('guideMessage'))$('guideMessage').textContent=guideIntro;
  if(launcher)launcher.addEventListener('click',()=>{const open=panel.hidden;panel.hidden=!open;launcher.setAttribute('aria-expanded',String(open));});
  $('closeGuide')?.addEventListener('click',()=>{panel.hidden=true;launcher.setAttribute('aria-expanded','false');});
  const explanations={
