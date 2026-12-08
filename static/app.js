@@ -86,6 +86,32 @@ document.addEventListener('keydown',e=>{
  }
 });
 function renderChart(p){const data=p.monthly;if(data.length!==12||data.some(m=>!Number.isFinite(m.closing))){$('balanceChart').innerHTML='<text x="30" y="80">Não foi possível calcular: faltam dados.</text>';return;}const vals=data.map(m=>m.closing),min=Math.min(...vals,data[0].opening)*.96,max=Math.max(...vals,data[0].opening)*1.04,range=max-min||1,x=i=>55+i*(660/11),y=v=>225-(v-min)/range*185;let grid='';for(let i=0;i<4;i++){const v=min+range*i/3,yy=y(v);grid+='<line x1="48" y1="'+yy+'" x2="730" y2="'+yy+'" stroke="#e9e9e9"/><text x="42" y="'+(yy+4)+'" text-anchor="end" fill="#777" font-size="10">'+Math.round(v/1000)+' mil</text>'}let segments='';data.slice(1).forEach((m,i)=>{const prev=data[i];segments+='<line x1="'+x(i)+'" y1="'+y(prev.closing)+'" x2="'+x(i+1)+'" y2="'+y(m.closing)+'" stroke="#171717" stroke-width="3.5"/>'});const dots=data.map((m,i)=>'<circle data-month="'+i+'" cx="'+x(i)+'" cy="'+y(m.closing)+'" r="5" fill="white" stroke="#171717" stroke-width="3" tabindex="0" role="button" aria-label="Ver resumo de '+m.label+'"><title>'+m.label+': '+money(m.closing)+' · selecionar mês</title></circle><text x="'+x(i)+'" y="252" text-anchor="middle" fill="#555" font-size="10">'+m.label.split('/')[0]+'</text>').join('');$('balanceChart').innerHTML='<title id="chartTitle">Saldo de '+p.name+' ao longo de 12 meses</title><desc id="chartDesc">Saldo inicial '+money(data[0].opening)+' e saldos finais mensais. O saldo inclui aportes, retiradas, efeitos de mercado e taxas; não representa rentabilidade.</desc>'+grid+'<line x1="48" y1="'+y(data[0].opening)+'" x2="730" y2="'+y(data[0].opening)+'" stroke="#888" stroke-dasharray="5 5"/>'+segments+dots;$('chartAlt').textContent='Começou com '+money(data[0].opening)+' e terminou com '+money(data[11].closing)+'. O saldo inclui aportes, retiradas, efeitos de mercado e taxas, portanto não representa rentabilidade. Consulte os valores exatos na tabela.'}
+function linaObserveMonth(p,m,isConsistent){
+ const context=$('guideContext'),hint=$('guideLauncherHint'),widget=$('guideWidget');
+ let message='',label='Sua guia no Goblin Invest',pose='explicando',state='neutral';
+ if(!m||!['opening','contributions','withdrawals','asset_effect','fx_effect','fees','closing','market_result'].every(k=>Number.isFinite(m[k]))){
+  message='Este mês tem dados incompletos. Não vou tirar conclusões até que as informações necessárias estejam disponíveis.';
+  label='Lina identificou dados incompletos';pose='pensando';state='incomplete';
+ }else if(!isConsistent){
+  const check=m.opening+m.contributions-m.withdrawals+m.asset_effect+m.fx_effect-m.fees;
+  const difference=m.closing-check;
+  message='Encontrei uma diferença de '+money(Math.abs(difference))+' na reconciliação de '+m.label+'. O saldo informado não fecha com a soma dos componentes. Vale conferir os registros de origem antes de interpretar este mês.';
+  label='Lina identificou uma divergência';pose='alerta';state='warning';
+ }else if(m.market_result<0){
+  message='Uma observação sobre '+m.label+': o resultado de mercado foi negativo ('+signed(m.market_result)+'). Isso não significa necessariamente que o saldo total caiu, pois depósitos e retiradas também alteram o saldo.';
+  label='Lina tem uma observação sobre o mês';pose='pensando';state='insight';
+ }else if(m.market_result>0){
+  message='Uma observação sobre '+m.label+': o resultado de mercado foi positivo ('+signed(m.market_result)+'). Esse valor é diferente dos depósitos, que são apenas dinheiro acrescentado à carteira.';
+  label='Lina tem uma observação sobre o mês';pose='comemorando';state='insight';
+ }else{
+  message='Em '+m.label+', não houve ganho ou perda de mercado. O saldo ainda pode mudar por causa de depósitos, retiradas ou taxas.';
+  label='Sua guia no Goblin Invest';pose='explicando';state='neutral';
+ }
+ if(context)context.textContent=message;
+ if(hint)hint.textContent=label;
+ if(widget)widget.dataset.contextState=state;
+ setGuideMessage(message,false,pose);
+}
 function renderMonth(p,i){
  document.querySelectorAll('#balanceChart [data-month]').forEach(point=>{point.classList.toggle('is-selected',Number(point.dataset.month)===i);point.setAttribute('aria-pressed',String(Number(point.dataset.month)===i))});
  const m=p.monthly[i],keys=['opening','contributions','withdrawals','asset_effect','fx_effect','fees','net_result','closing','market_result'];
@@ -95,6 +121,7 @@ function renderMonth(p,i){
   $('monthStory').textContent='Faltam informações para este mês.';
   $('storyBreakdown').innerHTML='';
   $('monthEvidence').textContent='';
+  linaObserveMonth(p,m,false);
   return;
  }
  const market=m.market_result;
@@ -109,6 +136,7 @@ function renderMonth(p,i){
  $('monthEvidence').textContent=evidenceText(m)+' '+(isConsistent?'Reconciliação conferida: os componentes fecham o saldo final.':'Atenção: os componentes não fecham o saldo final.');
  $('monthEvidence').dataset.reconciled=String(isConsistent);
  $('monthEvidence').setAttribute('aria-label',(isConsistent?'Reconciliação conferida. ':'Falha na reconciliação. ')+evidenceText(m));
+ linaObserveMonth(p,m,isConsistent);
 }function renderTable(p){$('monthlyRows').innerHTML=p.monthly.map(m=>'<tr><td>'+m.label+'</td><td>'+money(m.opening)+'</td><td class="positive">'+money(m.contributions)+'</td><td>'+money(m.withdrawals)+'</td><td class="'+(m.asset_effect<0?'negative':'positive')+'">'+signed(m.asset_effect)+'</td><td class="'+(m.fx_effect<0?'negative':'positive')+'">'+signed(m.fx_effect)+'</td><td class="negative">'+money(m.fees)+'</td><td class="'+(m.net_result<0?'negative':'positive')+'">'+signed(m.net_result)+'</td><td><b>'+money(m.closing)+'</b></td></tr>').join('')}
 
 let monthQuery='',recordQuery='';
