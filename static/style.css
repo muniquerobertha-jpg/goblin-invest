@@ -160,3 +160,11 @@ main{max-width:1500px;margin:auto}
 .guide-tour-controls button{flex:1;min-height:38px;border:1px solid #d8d8d8;border-radius:9px;background:#fff;color:#222;padding:8px;font:800 10px Manrope;cursor:pointer}
 .guide-tour-controls button:last-child{background:#171717;color:#ffd900;border-color:#171717}
 .guide-tour-controls button:focus-visible{outline:3px solid #b18d00;outline-offset:3px}
+
+/* Sinalização contextual discreta da Lina */
+.guide-widget[data-context-state="warning"] .guide-launcher{border-color:#b45309;box-shadow:0 0 0 2px #b4530920,0 10px 35px #0003}
+.guide-widget[data-context-state="incomplete"] .guide-launcher{border-color:#8a6d1d}
+.guide-widget[data-context-state="insight"] .guide-launcher{border-color:#b99b00}
+#guideLauncherHint{transition:color .18s ease}
+.guide-widget[data-context-state="warning"] #guideLauncherHint{color:#ffd28a}
+@media(prefers-reduced-motion:reduce){#guideLauncherHint{transition:none}}
