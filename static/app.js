@@ -83,8 +83,8 @@ function renderMonth(p,i){
  }
  const market=m.market_result;
  $('storyHeading').textContent=m.label+': o que aconteceu?';
- $('monthResult').textContent=(market<0?'↓ Seu investimento perdeu ':'↑ Seu investimento ganhou ')+money(Math.abs(market));
- $('monthResult').className='story-number '+(market<0?'negative':'positive');
+ $('monthResult').textContent=market===0?'Resultado de mercado: sem ganho ou perda': 'Resultado de mercado: '+signed(market);
+ $('monthResult').className='story-number '+(market<0?'negative':market>0?'positive':'');
  $('monthStory').textContent='O saldo foi de '+money(m.opening)+' para '+money(m.closing)+'. '+monthExplanation(m);
  const rows=[['Investimento',m.asset_effect],['Dólar',m.fx_effect],['Depósito',m.contributions],['Retirada',-m.withdrawals],['Taxas',-m.fees]];
  $('storyBreakdown').innerHTML=rows.map(([k,v])=>'<div class="break-item"><span>'+k+'</span><b class="'+(v<0?'negative':v>0?'positive':'')+'">'+signed(v)+'</b></div>').join('');
@@ -106,7 +106,7 @@ function downloadCsv(){
 function downloadPdf(){
  const p=DATA.investors[selected],first=p.monthly[0],last=p.monthly.at(-1),records=ALL_RECORDS.filter(r=>r.perfil===p.id).sort((a,b)=>a.data.localeCompare(b.data));
  const sum=k=>total(p,k),fmtDate=d=>d?d.slice(8,10)+'/'+d.slice(5,7)+'/'+d.slice(0,4):'';
- const rows=p.monthly.map(m=>'<tr><td>'+m.label+'</td><td>'+money(m.opening)+'</td><td>'+money(m.contributions)+'</td><td>'+money(m.withdrawals)+'</td><td>'+signed(m.asset_effect)+'</td><td>'+signed(m.fx_effect)+'</td><td>'+money(m.fees)+'</td><td>'+signed(m.net_result)+'</td><td>'+money(m.closing)+'</td></tr>').join('');
+ const rows=p.monthly.map(m=>{const sources=[...(m.evidence||[]),...(m.market_evidence||[])].join(' · ');return '<tr><td>'+m.label+'</td><td>'+money(m.opening)+'</td><td>'+money(m.contributions)+'</td><td>'+money(m.withdrawals)+'</td><td>'+signed(m.asset_effect)+'</td><td>'+signed(m.fx_effect)+'</td><td>'+money(m.fees)+'</td><td>'+signed(m.net_result)+'</td><td>'+money(m.closing)+'</td><td>'+sources+'</td></tr>'}).join('');
  const recordRows=records.map(r=>{const label=r.tipo==='aporte'?'Depósito':r.tipo==='resgate'?'Retirada':'Taxa',v=Number(r.valor_brl||0),val=(r.tipo==='resgate'||r.tipo==='taxa'?'−':'+')+money(v);return '<tr><td>'+r.id+'</td><td>'+fmtDate(r.data)+'</td><td>'+label+'</td><td>'+val+'</td></tr>'}).join('');
  const w=window.open('','_blank');if(!w){alert('Permita pop-ups para gerar o PDF.');return}
  w.document.write(`<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Extrato - ${p.name}</title><style>
@@ -114,7 +114,7 @@ function downloadPdf(){
  </style></head><body><header><h1>GOBLIN INVEST | EXTRATO</h1><p>Resumo claro das movimentações do seu investimento</p></header>
  <div class="identity"><div><span>Investidor</span><br><strong>${p.name}</strong></div><div><span>Período</span><br><strong>${first.label} a ${last.label}</strong></div><div><span>Emitido em</span><br><strong>${new Date().toLocaleDateString('pt-BR')}</strong></div></div>
  <div class="summary"><div class="card"><span>Saldo inicial</span><b>${money(first.opening)}</b></div><div class="card"><span>Saldo final</span><b>${money(last.closing)}</b></div><div class="card"><span>Total depositado</span><b>${money(sum('contributions'))}</b></div><div class="card"><span>Total retirado</span><b>${money(sum('withdrawals'))}</b></div><div class="card"><span>Resultado (ganhos/perdas)</span><b>${signed(sum('net_result'))}</b></div><div class="card"><span>Taxas pagas</span><b>${money(sum('fees'))}</b></div></div>
- <h2>Histórico mensal</h2><table><thead><tr><th>Mês</th><th>Saldo inicial</th><th>Depósitos</th><th>Retiradas</th><th>Investimento</th><th>Dólar</th><th>Taxas</th><th>Resultado</th><th>Saldo final</th></tr></thead><tbody>${rows}</tbody></table>
+ <h2>Histórico mensal</h2><table><thead><tr><th>Mês</th><th>Saldo inicial</th><th>Depósitos</th><th>Retiradas</th><th>Investimento</th><th>Dólar</th><th>Taxas</th><th>Resultado líquido</th><th>Saldo final</th><th>IDs das fontes (movimentações e cotações)</th></tr></thead><tbody>${rows}</tbody></table>
  <h2>Registros de movimentações</h2><table><thead><tr><th>ID</th><th>Data</th><th>Descrição</th><th>Valor</th></tr></thead><tbody>${recordRows||'<tr><td colspan="4">Nenhuma movimentação registrada.</td></tr>'}</tbody></table>
  <p class="note">Projeto educacional. Todos os dados são fictícios. O Goblin Invest não oferece recomendações de investimento.</p>
  <script>window.onload=()=>{window.focus();window.print()}<\/script></body></html>`);
