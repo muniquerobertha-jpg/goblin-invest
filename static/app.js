@@ -164,6 +164,26 @@ function guideMonthMessage(p,m){
  return 'Neste mês, o saldo passou de '+money(m.opening)+' para '+money(m.closing)+'. Depósitos e retiradas movimentam o saldo; os efeitos do investimento, do câmbio e as taxas ajudam a explicar o resultado. Confira a composição e a reconciliação abaixo.';
 }
 
+const linaTourSteps=[
+ {target:'perfis',pose:'ola',message:'Primeiro, escolha um perfil. Cada pessoa tem um histórico diferente, então vamos acompanhar um de cada vez.'},
+ {target:'metrics',pose:'explicando',message:'Aqui estão os indicadores principais. Toque em um cartão para entender o que cada valor significa.'},
+ {target:'monthResult',pose:'pensando',message:'Nesta área, escolha um mês para descobrir como depósitos, retiradas, mercado, câmbio e taxas formaram o saldo.'},
+ {target:'dados',pose:'prancheta',message:'Agora você pode pesquisar os meses e conferir os registros que sustentam os cálculos.'},
+ {target:'glossario',pose:'explicando',message:'Por fim, consulte o glossário sempre que encontrar um termo novo. Você pode voltar a qualquer etapa quando quiser.'}
+];
+let linaTourIndex=-1;
+function renderLinaTour(){
+ const step=linaTourSteps[linaTourIndex];if(!step)return;
+ const progress=$('guideTourProgress'),bar=$('guideTourBar'),next=$('guideTourNext');
+ if(progress)progress.textContent='Etapa '+(linaTourIndex+1)+' de '+linaTourSteps.length;
+ if(bar){bar.value=linaTourIndex+1;bar.setAttribute('aria-valuenow',String(linaTourIndex+1));}
+ if(next)next.textContent=linaTourIndex===linaTourSteps.length-1?'Concluir tour':'Próxima etapa →';
+ setGuideMessage(step.message,true,step.pose);
+ const target=$(step.target);target?.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});
+}
+function startLinaTour(){linaTourIndex=0;$('guideTourControls').hidden=false;renderLinaTour();}
+function advanceLinaTour(){if(linaTourIndex>=linaTourSteps.length-1){stopLinaTour();return;}linaTourIndex++;renderLinaTour();}
+function stopLinaTour(){linaTourIndex=-1;$('guideTourControls').hidden=true;setGuideMessage('Tour concluído. Você pode explorar o Goblin Invest no seu ritmo e abrir a Lina sempre que quiser uma explicação.',true,'comemorando');}
 function initGuidedExperience(){
  const chart=$('balanceChart');
  const chooseChartMonth=point=>{const i=Number(point?.dataset?.month);if(!Number.isInteger(i)||!DATA?.investors?.[selected]?.monthly?.[i])return;$('monthSelect').value=String(i);renderMonth(DATA.investors[selected],i);setGuideMessage(guideMonthMessage(DATA.investors[selected],DATA.investors[selected].monthly[i]),false,'pensando');};
@@ -181,6 +201,10 @@ function initGuidedExperience(){
  const url='https://goblin-invest-git-evolucao-supernova-muniquerobertha-jpg.vercel.app';
  const qr=$('shareQr');if(qr)qr.src='https://api.qrserver.com/v1/create-qr-code/?size=260x260&margin=8&data='+encodeURIComponent(url);
  const panel=$('guidePanel'),launcher=$('guideLauncher');
+ $('startLinaTour')?.addEventListener('click',startLinaTour);
+ $('guideTourNext')?.addEventListener('click',advanceLinaTour);
+ $('guideTourSkip')?.addEventListener('click',stopLinaTour);
+
  const guideIntro='Olá! Sou a Lina. Posso ajudar você a entender os números sem confundir movimentação com rentabilidade.';if($('guideMessage'))$('guideMessage').textContent=guideIntro;
  if(launcher)launcher.addEventListener('click',()=>{const open=panel.hidden;panel.hidden=!open;launcher.setAttribute('aria-expanded',String(open));});
  $('closeGuide')?.addEventListener('click',()=>{panel.hidden=true;launcher.setAttribute('aria-expanded','false');});
