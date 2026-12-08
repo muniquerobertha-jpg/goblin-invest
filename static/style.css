@@ -151,3 +151,12 @@ main{max-width:1500px;margin:auto}
 .guide-character{height:112px;display:flex;justify-content:center;align-items:center;margin:5px 0 2px;overflow:hidden}
 .guide-character img{height:100%;max-width:100%;object-fit:contain;object-position:center bottom}
 .guide-panel>p#guideMessage{margin-top:5px}
+
+/* Tour guiado da Lina: progresso legível e controles confortáveis */
+.guide-tour-controls{display:grid;gap:9px;margin-top:12px;padding-top:11px;border-top:1px solid #e8e8e8}
+.guide-tour-controls>span{font:800 10px 'DM Mono',monospace;color:#555}
+.guide-tour-controls progress{display:block;width:100%;height:7px;accent-color:#d6b500}
+.guide-tour-controls>div{display:flex;gap:8px}
+.guide-tour-controls button{flex:1;min-height:38px;border:1px solid #d8d8d8;border-radius:9px;background:#fff;color:#222;padding:8px;font:800 10px Manrope;cursor:pointer}
+.guide-tour-controls button:last-child{background:#171717;color:#ffd900;border-color:#171717}
+.guide-tour-controls button:focus-visible{outline:3px solid #b18d00;outline-offset:3px}
