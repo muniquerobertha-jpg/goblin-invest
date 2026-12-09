@@ -30,6 +30,30 @@ function drawChart(result){
  svg.querySelectorAll('[data-month]').forEach(el=>{el.addEventListener('pointerenter',()=>show(el));el.addEventListener('focus',()=>show(el));el.addEventListener('click',()=>show(el));el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show(el);}});});
  svg.addEventListener('pointerleave',()=>{cursor.setAttribute('opacity','0');tip.hidden=true;});
 }
+
+let savedScenarios=[];
+function renderScenarios(){
+ const box=$('simScenarios');
+ if(!savedScenarios.length){box.innerHTML='<div class="sim-scenarios-empty">Guarde até três cenários para comparar suas possibilidades.</div>';return;}
+ box.innerHTML=savedScenarios.map((s,i)=>'<article class="sim-scenario-card"><div><span>CENÁRIO '+(i+1)+'</span><b>'+s.name+'</b></div><strong>'+money(s.future)+'</strong><small>'+money(s.monthly)+'/mês · '+s.years+' anos · '+(s.annual*100).toLocaleString('pt-BR')+'% a.a.</small><button type="button" data-remove-scenario="'+i+'">Remover</button></article>').join('');
+ box.querySelectorAll('[data-remove-scenario]').forEach(btn=>btn.addEventListener('click',()=>{savedScenarios.splice(Number(btn.dataset.removeScenario),1);renderScenarios();}));
+ if(savedScenarios.length>1){
+  const vals=savedScenarios.map(s=>s.future),delta=Math.max(...vals)-Math.min(...vals);
+  box.insertAdjacentHTML('beforeend','<div class="sim-comparison"><b>Diferença entre maior e menor resultado</b><strong>'+money(delta)+'</strong><span>Comparação matemática dos cenários guardados.</span></div>');
+ }
+}
+function saveScenario(){
+ if(savedScenarios.length>=3){window.setGuideMessage('Você já guardou três cenários. Remova um para guardar outro.',true,'alerta');return;}
+ const r=calculate(),names=['Cenário 1','Cenário 2','Cenário 3'];
+ savedScenarios.push({name:names[savedScenarios.length],monthly:r.monthly,years:r.years,annual:r.annual,future:r.future});
+ renderScenarios();
+ window.setGuideMessage('Cenário guardado. Altere os controles e guarde outro para comparar.',true,'comemorando');
+}
+function askLina(){
+ const r=calculate();
+ const msg='Na sua simulação, o valor inicial é '+money(r.initial)+', com depósitos mensais de '+money(r.monthly)+' por '+r.years+' anos. Com taxa hipotética constante de '+(r.annual*100).toLocaleString('pt-BR')+'% ao ano, o cálculo resulta em '+money(r.future)+'. Você teria colocado '+money(r.invested)+' e o rendimento matemático seria '+money(r.gain)+'. Isto não é previsão ou garantia; inflação, impostos e custos não estão incluídos.';
+ window.setGuideMessage(msg,true,'pensando');
+}
 function update(){
  fields.forEach(id=>{const input=$(id);input.setAttribute('aria-valuetext',input.value);});
  const r=calculate();
@@ -44,4 +68,7 @@ document.querySelectorAll('[data-sim-preset]').forEach(btn=>btn.addEventListener
  const presets={cautious:4,middle:8,growth:12};$('simRate').value=presets[btn.dataset.simPreset];document.querySelectorAll('[data-sim-preset]').forEach(b=>b.classList.toggle('is-selected',b===btn));update();
 }));
 update();
+$('simSaveScenario').addEventListener('click',saveScenario);
+$('simAskLina').addEventListener('click',askLina);
+renderScenarios();
 })();
