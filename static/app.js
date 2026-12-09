@@ -170,7 +170,7 @@ function renderMarketBridge(p,i){
  const card=(name,desc,formula,value,detail)=>'<article class="bridge-part"><div class="bridge-part-head"><b>'+name+'</b><strong class="'+(value<0?'negative':value>0?'positive':'')+'">'+signed(value)+'</strong></div><p>'+desc+'</p><div class="bridge-formula">'+formula+'</div><small>'+detail+'</small></article>';
  box.innerHTML='<div class="market-bridge-intro">A decomposição usa a quantidade de ativos mantida no início do mês. Primeiro isolamos a mudança do preço em dólar; depois, o efeito do câmbio sobre o preço atualizado.</div><div class="market-bridge-grid">'+
  card('Efeito do ativo','Mudança no preço do investimento, mantendo o câmbio anterior.','Quantidade inicial × variação do preço × câmbio anterior',assetCalc,fmt(m.units_open,8)+' unidades × (US$ '+fmt(m.price)+' − US$ '+fmt(prev.price)+') × R$ '+fmt(prev.fx,4))+
- card('Efeito cambial','Mudança no valor em reais por causa do dólar, usando o preço atual.','Quantidade inicial × preço atual × variação do câmbio',fxCalc,fmt(m.units_open,8)+' unidades × US$ '+fmt(m.price)+' × (R$ '+fmt(m.fx,4)+' − R$ '+fmt(prev.fx,4))+')')+
+ card('Efeito cambial','Mudança no valor em reais por causa do dólar, usando o preço atual.','Quantidade inicial × preço atual × variação do câmbio',fxCalc,fmt(m.units_open,8)+' unidades × US$ '+fmt(m.price)+' × (R$ '+fmt(m.fx,4)+' − R$ '+fmt(prev.fx,4)+')')+
  '</div><div class="market-bridge-total"><span>Resultado de mercado</span><b class="'+(m.market_result<0?'negative':m.market_result>0?'positive':'')+'">'+signed(m.market_result)+'</b><small>'+signed(assetCalc)+' '+(fxCalc<0?'−':' +')+' '+money(Math.abs(fxCalc))+' = '+signed(m.market_result)+'</small></div>';
 }
 function renderMonth(p,i){
