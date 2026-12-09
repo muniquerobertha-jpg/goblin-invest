@@ -121,6 +121,17 @@ function linaObserveMonth(p,m,isConsistent){
  if(widget)widget.dataset.contextState=state;
  setGuideMessage(message,false,pose);
 }
+function renderMarketBridge(p,i){
+ const m=p.monthly[i],box=$('marketBridge');if(!box)return;
+ if(i===0){box.innerHTML='<div class="market-bridge-intro">Este é o mês-base. Ainda não há uma cotação anterior para decompor a variação do ativo e do câmbio.</div>';return}
+ const prev=p.monthly[i-1],assetCalc=m.units_open*(m.price-prev.price)*prev.fx,fxCalc=m.units_open*m.price*(m.fx-prev.fx);
+ const fmt=(v,d=2)=>Number(v).toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
+ const card=(name,desc,formula,value,detail)=>'<article class="bridge-part"><div class="bridge-part-head"><b>'+name+'</b><strong class="'+(value<0?'negative':value>0?'positive':'')+'">'+signed(value)+'</strong></div><p>'+desc+'</p><div class="bridge-formula">'+formula+'</div><small>'+detail+'</small></article>';
+ box.innerHTML='<div class="market-bridge-intro">A decomposição usa a quantidade de ativos mantida no início do mês. Primeiro isolamos a mudança do preço em dólar; depois, o efeito do câmbio sobre o preço atualizado.</div><div class="market-bridge-grid">'+
+ card('Efeito do ativo','Mudança no preço do investimento, mantendo o câmbio anterior.','Quantidade inicial × variação do preço × câmbio anterior',assetCalc,fmt(m.units_open,8)+' unidades × (US$ '+fmt(m.price)+' − US$ '+fmt(prev.price)+') × R$ '+fmt(prev.fx,4))+
+ card('Efeito cambial','Mudança no valor em reais por causa do dólar, usando o preço atual.','Quantidade inicial × preço atual × variação do câmbio',fxCalc,fmt(m.units_open,8)+' unidades × US$ '+fmt(m.price)+' × (R$ '+fmt(m.fx,4)+' − R$ '+fmt(prev.fx,4))+')')+
+ '</div><div class="market-bridge-total"><span>Resultado de mercado</span><b class="'+(m.market_result<0?'negative':m.market_result>0?'positive':'')+'">'+signed(m.market_result)+'</b><small>'+signed(assetCalc)+' '+(fxCalc<0?'−':' +')+' '+money(Math.abs(fxCalc))+' = '+signed(m.market_result)+'</small></div>';
+}
 function renderMonth(p,i){
  document.querySelectorAll('#balanceChart [data-month]').forEach(point=>{point.classList.toggle('is-selected',Number(point.dataset.month)===i);point.setAttribute('aria-pressed',String(Number(point.dataset.month)===i))});
  const m=p.monthly[i],keys=['opening','contributions','withdrawals','asset_effect','fx_effect','fees','net_result','closing','market_result'];
@@ -129,6 +140,7 @@ function renderMonth(p,i){
   $('monthResult').textContent='Não foi possível calcular';
   $('monthStory').textContent='Faltam informações para este mês.';
   $('storyBreakdown').innerHTML='';
+  $('marketBridge').innerHTML='<div class="market-bridge-intro">Não há dados suficientes para decompor o resultado deste mês.</div>';
   $('monthEvidence').textContent='';
   linaObserveMonth(p,m,false);
   syncMonthNavigation();
@@ -139,6 +151,7 @@ function renderMonth(p,i){
  $('monthResult').textContent=market===0?'Resultado de mercado: sem ganho ou perda': 'Resultado de mercado: '+signed(market);
  $('monthResult').className='story-number '+(market<0?'negative':market>0?'positive':'');
  $('monthStory').textContent='O saldo foi de '+money(m.opening)+' para '+money(m.closing)+'. '+monthExplanation(m);
+ renderMarketBridge(p,i);
  const rows=[['Investimento',m.asset_effect],['Dólar',m.fx_effect],['Depósito',m.contributions],['Retirada',-m.withdrawals],['Taxas',-m.fees]];
  $('storyBreakdown').innerHTML=rows.map(([k,v])=>'<div class="break-item"><span>'+k+'</span><b class="'+(v<0?'negative':v>0?'positive':'')+'">'+signed(v)+'</b></div>').join('');
  const check=m.opening+m.contributions-m.withdrawals+m.asset_effect+m.fx_effect-m.fees;
