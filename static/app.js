@@ -1,3 +1,20 @@
+function initWelcomeScreen(){
+ const welcome=document.getElementById('welcomeScreen');
+ const start=document.getElementById('startExperience');
+ if(!welcome||!start)return;
+ start.addEventListener('click',event=>{
+  event.preventDefault();
+  welcome.classList.add('is-hidden');
+  welcome.setAttribute('aria-hidden','true');
+  welcome.setAttribute('inert','');
+  document.body.classList.remove('welcome-open');
+  const topbar=document.querySelector('.topbar');
+  if(topbar)topbar.scrollIntoView({behavior:'auto',block:'start'});
+  if(typeof setGuideMessage==='function'){
+   setGuideMessage('A Lina está disponível se você quiser ajuda para entender o extrato. Selecione o ícone no canto da tela quando precisar.',false,'ola');
+  }
+ });
+}
 const money=v=>new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(v);const signed=v=>(v>0?'+':v<0?'−':'')+money(Math.abs(v));let DATA,selected=0,ALL_RECORDS=[],ALL_MARKET=[],showAll=false;
 const $=id=>document.getElementById(id);let summaryReturnFocus=null;
 async function init(){try{const r=await fetch('data/dados.json');if(!r.ok)throw Error('dados');DATA=await r.json();try{const csv=await fetch('data/movimentos.csv');if(csv.ok)ALL_RECORDS=parseCsv(await csv.text())}catch(e){}try{const market=await fetch('data/mercado.csv');if(market.ok)ALL_MARKET=parseCsv(await market.text())}catch(e){}renderCards();selectInvestor(0);initChartNavigation();$('previousMonth').addEventListener('click',()=>moveMonth(-1));$('nextMonth').addEventListener('click',()=>moveMonth(1));$('downloadCsv').addEventListener('click',()=>{downloadCsv();setGuideMessage('O arquivo CSV reúne as movimentações do perfil selecionado. Os identificadores foram preservados para você conferir a origem de cada lançamento.',false,'prancheta')});$('downloadPdf').addEventListener('click',()=>{downloadPdf();setGuideMessage('O extrato em PDF reúne o resumo, o histórico mensal e os registros de origem. Na impressão, escolha “Salvar como PDF”.',false,'prancheta')});$('recordRows').addEventListener('click',e=>{const trigger=e.target.closest('[data-record-id]');if(trigger)openRecordDetail(trigger.dataset.recordId)});$('monthEvidence').addEventListener('click',e=>{const trigger=e.target.closest('[data-record-id]');if(trigger)openRecordDetail(trigger.dataset.recordId)});$('monthEvidence').addEventListener('click',e=>{const trigger=e.target.closest('[data-market-id]');if(trigger)openMarketDetail(trigger.dataset.marketId)});document.querySelectorAll('[data-close-market]').forEach(el=>el.addEventListener('click',closeMarketDetail));$('marketDetailCopy')?.addEventListener('click',copyMarketId);document.querySelectorAll('[data-close-record]').forEach(el=>el.addEventListener('click',closeRecordDetail));document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeRecordDetail();closeMarketDetail()}trapRecordDetailFocus(e);trapMarketDetailFocus(e)});$('recordDetailCopy')?.addEventListener('click',copyRecordId);$('showAllRecords').addEventListener('click',()=>{showAll=!showAll;$('showAllRecords').textContent=showAll?'Ver menos ›':'Ver todos ›';renderRecords(DATA.investors[selected]);setGuideMessage(showAll?'Agora você está vendo todos os registros deste perfil. Use a busca para localizar um ID, uma data ou um tipo de movimentação.':'Voltei a mostrar os cinco registros mais recentes. Você pode abrir todos novamente quando precisar.',false,'explicando')});}catch(e){document.querySelector('main').innerHTML='<div class="panel"><h2>Não foi possível carregar os dados</h2><p>Confira se a pasta data foi publicada junto com o site.</p></div>';}}
@@ -353,8 +370,6 @@ function initGuidedExperience(){
  $('monthSearch')?.addEventListener('input',e=>{monthQuery=e.target.value.trim().toLowerCase();applyHistoryFilters();if(monthQuery)setGuideMessage('Estou filtrando os meses que correspondem a “'+e.target.value.trim()+'”. Apague a busca para voltar a ver os 12 meses.',false,'pensando')});
  $('recordTypeFilter')?.addEventListener('change',e=>{recordType=e.target.value;showAll=true;$('showAllRecords').textContent='Ver menos ›';applyHistoryFilters();const labels={todos:'todos os tipos',aporte:'depósitos',resgate:'retiradas',taxa:'taxas'};setGuideMessage('Exibindo '+labels[recordType]+'. Você pode combinar esse filtro com a busca por ID ou data.',false,'prancheta')});
  $('recordsSearch')?.addEventListener('input',e=>{recordQuery=e.target.value.trim().toLowerCase();applyHistoryFilters();if(recordQuery){const count=ALL_RECORDS.filter(r=>r.perfil===DATA.investors[selected].id&&(r.id+' '+r.data+' '+r.tipo).toLowerCase().includes(recordQuery)).length;setGuideMessage(count?'Encontrei '+count+' registro(s) para “'+e.target.value.trim()+'”. Confira os IDs, as datas e os valores na tabela.':'Não encontrei registros com esse termo. Tente buscar pelo ID, pela data ou pelo tipo de movimentação.',false,count?'prancheta':'pensando')}});
- const welcome=$('welcomeScreen'),start=$('startExperience');
- if(start)start.addEventListener('click',()=>{welcome.classList.add('is-hidden');document.body.classList.remove('welcome-open');document.querySelector('.topbar')?.scrollIntoView({behavior:'smooth'});setGuideMessage('A Lina está disponível se você quiser ajuda para entender o extrato. Selecione o ícone no canto da tela quando precisar.',false,'ola');});
  document.body.classList.add('welcome-open');
  document.querySelectorAll('[data-scroll]').forEach(b=>b.addEventListener('click',()=>{const target=$(b.dataset.scroll);if(target)target.scrollIntoView({behavior:'smooth',block:'start'});document.querySelectorAll('.journey-link').forEach(x=>x.classList.toggle('active',x===b));}));
  const url='https://goblin-invest.vercel.app';
@@ -375,5 +390,6 @@ function initGuidedExperience(){
  document.querySelectorAll('[data-guide]').forEach(b=>b.addEventListener('click',()=>{const key=b.dataset.guide;setGuideMessage(explanations[key](),false,key==='difference'?'alerta':key==='sources'?'prancheta':'explicando');}));
 }
 
+initWelcomeScreen();
 init();
 initGuidedExperience();
