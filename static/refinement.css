@@ -174,3 +174,23 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 @media(max-width:1050px){.product-hero{grid-template-columns:minmax(0,1fr) minmax(300px,.9fr);gap:24px;padding:28px}.product-hero h2{font-size:clamp(30px,4vw,43px)}}
 @media(max-width:760px){.product-hero{grid-template-columns:minmax(0,1fr);gap:22px;padding:23px 19px}.product-hero h2{max-width:580px;font-size:clamp(32px,8vw,44px)}.product-hero-lead{font-size:13px}.balance-map{max-width:none}.product-hero-proof{gap:12px}}
 @media(max-width:420px){.product-hero{padding:20px 15px;gap:18px}.product-hero-kicker{font-size:8px}.product-hero h2{font-size:33px}.product-hero-actions{align-items:stretch}.hero-primary,.hero-secondary{width:100%}.product-hero-proof{justify-content:space-between;gap:7px}.product-hero-proof span{font-size:8px}.balance-map{padding:15px}.balance-map-equation span{font-size:10px}.balance-map-result strong{font-size:19px}.balance-map-foot{font-size:7px}}
+
+
+/* Navegação editorial única: a barra superior conduz pelas quatro etapas, sem segundo menu concorrente. */
+.main-nav a{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.main-nav a span{color:#d8bd32;font:9px 'DM Mono',monospace}
+.main-nav a.active{background:#302a0b;color:#ffe76a}
+.main-nav a.active span{color:#ffe76a}
+.how-section{margin:17px 0 20px;padding:clamp(19px,2.6vw,34px);border:1px solid #424242;border-radius:13px;background:#1a1a1a}
+.how-heading{max-width:690px;margin-bottom:19px}
+.how-heading h2{margin:4px 0 8px;color:#fff;font-size:clamp(22px,2.5vw,31px);font-weight:800;line-height:1.1;letter-spacing:-.04em}
+.how-heading>p:last-child{margin:0;color:#bbb8ac;font-size:11px;line-height:1.55}
+.how-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.how-card{display:grid;grid-template-columns:30px 1fr 24px;gap:11px;align-items:start;min-width:0;padding:15px;border:1px solid #424242;border-radius:9px;background:#222}
+.how-card>span{display:grid;place-items:center;width:27px;height:27px;border-radius:50%;background:#302a0b;color:var(--gi-yellow);font:10px 'DM Mono',monospace}
+.how-card h3{margin:2px 0 7px;color:#fff;font-size:12px;font-weight:800}
+.how-card p{margin:0;color:#c3c0b4;font-size:10px;line-height:1.55}
+.how-card>a{display:grid;place-items:center;width:23px;height:23px;border:1px solid #5a5129;border-radius:50%;color:var(--gi-yellow);text-decoration:none}
+.how-card>a:hover{background:var(--gi-yellow);color:#171717}
+@media(max-width:850px){.how-cards{grid-template-columns:1fr}.how-card{grid-template-columns:30px 1fr 24px}}
+@media(max-width:600px){.how-section{padding:16px 13px}.how-card{padding:12px}.main-nav a span{font-size:8px}}
