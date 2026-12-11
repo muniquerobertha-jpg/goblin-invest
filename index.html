@@ -22,7 +22,7 @@
 <a class="brand" href="#inicio" aria-label="Goblin Invest, início"><img class="brand-logo" src="static/goblin-logo.webp" alt=""><span>Goblin<br><span class="brand-light">Invest</span></span></a>
 <div class="top-title"><h1>Meu extrato</h1><p>Veja seu dinheiro, o que entrou, o que saiu, quanto ganhou ou perdeu e por que mudou.</p></div>
 <nav class="main-nav" aria-label="Navegação principal">
-<a class="active" href="#inicio">Extrato</a><a href="#dados">Dados</a><a href="#glossario">Glossário</a><a href="#sobre">Sobre</a>
+<a class="active" href="#inicio">Extrato</a><a href="#comparar">Comparar</a><a href="#simulador">Simular</a><a href="#laboratorio">Laboratório</a><a href="#dados">Dados</a><a href="#glossario">Glossário</a><a href="#sobre">Sobre</a>
 </nav>
 </header>
 <main id="inicio"><div class="journey-bar"><div><span class="journey-step">SUA JORNADA</span><strong>Do saldo à explicação, sem complicação.</strong></div><div class="journey-actions"><button class="journey-link active" data-scroll="inicio">Visão geral</button><button class="journey-link" data-scroll="dados">Movimentações</button><button class="journey-link" data-scroll="laboratorio">Laboratório</button><button class="journey-link" data-scroll="glossario">Aprenda</button><button class="journey-tour" id="startLinaTour" type="button">Conhecer com Lina</button></div></div><p class="journey-hint" id="journeyHint">Etapa 1 de 3 · Escolha um perfil para começar. Depois, explore o resumo mensal e consulte os registros de origem.</p>
@@ -44,7 +44,13 @@
 <div class="story-number" id="monthResult"></div><p class="story-text" id="monthStory"></p><div class="story-breakdown" id="storyBreakdown"></div><section class="market-bridge" id="marketBridge" aria-live="polite" aria-label="Decomposição do resultado de mercado"><p class="eyebrow">COMO O RESULTADO FOI FORMADO</p></section><p class="evidence-note" id="monthEvidence"></p>
 <div class="important-note"><b>Importante</b><span>Depósitos aumentam seu saldo, mas não são lucro. O ganho ou a perda vem da mudança no investimento e no dólar.</span></div>
 </article></div>
-<section class="simulator-section panel" id="simulador" aria-labelledby="simulatorTitle">
+<section class="comparison-panel" id="comparar" aria-labelledby="comparisonTitle">
+ <div class="comparison-head"><div><p class="eyebrow">ANÁLISE COMPARATIVA</p><h2 id="comparisonTitle">Três perfis. Uma visão integrada.</h2><p>Compare patrimônio, aportes e resultado no mesmo intervalo.</p></div><span class="comparison-period">12 MESES · DEMONSTRATIVO</span></div>
+ <div class="comparison-controls"><div id="comparisonProfiles" class="comparison-profiles" aria-label="Perfis para comparar"></div><label class="comparison-select">Métrica<select id="comparisonMetric"><option value="closing">Patrimônio final</option><option value="contributions">Aportes acumulados</option><option value="withdrawals">Retiradas acumuladas</option><option value="net_result">Resultado líquido</option><option value="fees">Taxas acumuladas</option></select></label></div>
+ <div class="comparison-viz"><div class="comparison-axis" id="comparisonAxis"></div><div class="comparison-bars" id="comparisonBars" role="group" aria-label="Barras comparativas"></div></div>
+ <div class="comparison-readout" id="comparisonReadout" aria-live="polite"></div>
+ <p class="comparison-disclaimer">Dados sintéticos para demonstração. Patrimônio final corresponde ao último mês; demais métricas somam o período. Não são previsões nem recomendações.</p>
+</section><section class="simulator-section panel" id="simulador" aria-labelledby="simulatorTitle">
  <div class="simulator-heading"><div><p class="eyebrow">LABORATÓRIO INTERATIVO</p><h2 id="simulatorTitle">E se eu mudar meus planos?</h2><p>Altere os valores e veja a projeção responder na hora. Nenhuma alteração afeta seu extrato.</p></div><span class="simulator-live"><i></i> SIMULAÇÃO AO VIVO</span></div>
  <div class="simulator-layout">
   <div class="simulator-controls">
