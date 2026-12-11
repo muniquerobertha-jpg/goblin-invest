@@ -14,10 +14,7 @@ function initWelcomeScreen(){
   document.body.classList.remove('welcome-open');
   const topbar=document.querySelector('.topbar');
   if(topbar)topbar.scrollIntoView({behavior:'auto',block:'start'});
-  if(typeof setGuideMessage==='function'){
-   setGuideMessage('Vamos começar juntos. Eu vou orientar sua leitura e aparecer quando houver algo importante para explicar.',true,'ola');
-   startLinaTour();
-  }
+  // A Lina só aparece quando a pessoa escolhe abrir o assistente ou iniciar o tour.
  });
 }
 const money=v=>new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(v);const signed=v=>(v>0?'+':v<0?'−':'')+money(Math.abs(v));let DATA,selected=0,ALL_RECORDS=[],ALL_MARKET=[],showAll=false;
@@ -362,11 +359,15 @@ function downloadPdf(){
 function setGuideMessage(message,open=false,pose='explicando'){
  const node=$('guideMessage'),panel=$('guidePanel'),launcher=$('guideLauncher');
  if(node)node.textContent=message;
- const inlineMessage=$('linaInlineMessage'),inlineCard=$('linaInlineInsight');
- if(inlineMessage)inlineMessage.textContent=message;
- if(inlineCard){inlineCard.dataset.state=pose;const inlineAvatar=inlineCard.querySelector('img');if(inlineAvatar)inlineAvatar.src='static/lina/'+pose+'.webp';}
+ const insight=$('monthInsightMessage');
+ if(insight)insight.textContent=message;
  const avatar=$('guideAvatar'),poseImage=$('guidePose'),panelAvatar=$('guidePanelAvatar');
- const src='static/lina/'+pose+'.webp';if(avatar)avatar.src=src;if(poseImage)poseImage.src=src;if(panelAvatar)panelAvatar.src=src;
+ // O retrato da Lina permanece estável; somente a ilustração interna do painel muda de pose.
+ if(avatar)avatar.src='static/lina/rosto.webp';
+ if(panelAvatar)panelAvatar.src='static/lina/rosto.webp';
+ if(poseImage)poseImage.src='static/lina/'+pose+'.webp';
+ const widget=$('guideWidget');
+ if(widget)widget.dataset.contextState=pose==='alerta'?'warning':pose==='pensando'?'insight':'default';
  if(open&&panel&&launcher){panel.hidden=false;launcher.setAttribute('aria-expanded','true');}
 }
 function guideMonthMessage(p,m){
