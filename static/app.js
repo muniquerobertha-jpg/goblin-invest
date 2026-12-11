@@ -135,6 +135,11 @@ function initChartNavigation(){
   }
  });
 }
+function showChartTooltip(point,values,mode,data){
+ const tooltip=$('chartTooltip');if(!tooltip)return;
+ const i=Number(point.dataset.month),m=data[i],names={balance:'Patrimônio',contributions:'Depósitos',result:'Resultado de mercado'};
+ tooltip.innerHTML='<span>'+m.label+'</span><b>'+money(values[i])+'</b><small>'+names[mode]+'</small>';tooltip.hidden=false;
+}
 let chartMode='balance';
 function renderChart(p){
  const data=p.monthly,svg=$('balanceChart'),keys={balance:'closing',contributions:'contributions',result:'market_result'},key=keys[chartMode]||'closing';
@@ -142,10 +147,19 @@ function renderChart(p){
  const values=data.map(m=>Number(m[key])),base=chartMode==='balance'?data[0].opening:0,min=Math.min(...values,base),max=Math.max(...values,base),pad=(max-min||1)*.12,lo=min-pad,hi=max+pad,range=hi-lo||1,x=i=>55+i*(660/11),y=v=>225-(v-lo)/range*185;
  let grid='';for(let i=0;i<4;i++){const v=lo+range*i/3,yy=y(v);grid+='<line x1="48" y1="'+yy+'" x2="730" y2="'+yy+'" stroke="#e9e9e9"/><text x="42" y="'+(yy+4)+'" text-anchor="end" fill="#777" font-size="10">'+(Math.abs(v)>=1000?(v/1000).toFixed(0)+' mil':Math.round(v))+'</text>';}
  const line=values.map((v,i)=>(i?'L':'M')+x(i)+','+y(v)).join(' '),area=line+' L730,225 L55,225 Z';
- const dots=data.map((m,i)=>'<g><circle class="balance-point" data-month="'+i+'" cx="'+x(i)+'" cy="'+y(values[i])+'" r="5" fill="#fff" stroke="#171717" stroke-width="2.5" tabindex="0" role="button" aria-pressed="false" aria-label="Selecionar '+m.label+': '+money(values[i])+'"><title>'+m.label+': '+money(values[i])+'</title></circle><text x="'+x(i)+'" y="252" text-anchor="middle" fill="#555" font-size="10">'+m.label.split('/')[0]+'</text></g>').join('');
+ const selectedMonth=Number($('monthSelect')?.value??data.length-1);
+ const dots=data.map((m,i)=>'<g><circle class="balance-point '+(i===selectedMonth?'is-selected':'')+'" data-month="'+i+'" cx="'+x(i)+'" cy="'+y(values[i])+'" r="'+(i===selectedMonth?7:5)+'" fill="#ffd900" stroke="#171717" stroke-width="2.5" tabindex="0" role="button" aria-pressed="'+(i===selectedMonth)+'" aria-label="Selecionar '+m.label+': '+money(values[i])+'"><title>'+m.label+': '+money(values[i])+'</title></circle><text x="'+x(i)+'" y="252" text-anchor="middle" fill="#aaa" font-size="10">'+m.label.split('/')[0]+'</text></g>').join('');
  const labels={balance:'Saldo patrimonial',contributions:'Depósitos mensais',result:'Resultado de mercado'};
  svg.innerHTML='<defs><linearGradient id="balanceArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd900" stop-opacity=".27"/><stop offset="1" stop-color="#ffd900" stop-opacity="0"/></linearGradient></defs><title>'+labels[chartMode]+' de '+p.name+'</title><desc>Gráfico interativo. Selecione um dos doze meses para atualizar o resumo mensal.</desc>'+grid+(chartMode==='balance'?'<line x1="48" y1="'+y(base)+'" x2="730" y2="'+y(base)+'" stroke="#888" stroke-dasharray="5 5"/>':'')+'<path d="'+area+'" fill="url(#balanceArea)"/><path class="balance-line" d="'+line+'" fill="none" stroke="#171717" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/>'+dots;
  $('chartAlt').textContent=labels[chartMode]+'. Selecione um ponto para consultar o mês. Valores demonstrativos, não representam recomendação.';
+ const chosen=data[selectedMonth],insight=$('chartInsight');
+ if(insight){const metric=chartMode==='balance'?'Saldo ao fim do mês':chartMode==='contributions'?'Depósitos no mês':'Resultado de mercado';insight.innerHTML='<span>'+metric.toUpperCase()+'</span><b>'+chosen.label+' · '+money(values[selectedMonth])+'</b><small>Perfil: '+p.name+'</small>';}
+ svg.querySelectorAll('[data-month]').forEach(point=>{
+  point.addEventListener('pointerenter',()=>showChartTooltip(point,values,chartMode,data));
+  point.addEventListener('focus',()=>showChartTooltip(point,values,chartMode,data));
+  point.addEventListener('pointerleave',()=>{if(document.activeElement!==point)$('chartTooltip').hidden=true;});
+  point.addEventListener('blur',()=>$('chartTooltip').hidden=true);
+ });
  document.querySelectorAll('[data-chart-mode]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.chartMode===chartMode)));
 }
 
@@ -380,6 +394,12 @@ function initGuidedExperience(){
  const observedSections=['inicio','laboratorio','dados','glossario'].map(id=>$(id)).filter(Boolean);
  if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>{const visible=entries.filter(entry=>entry.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];if(!visible)return;const id=visible.target.id;document.querySelectorAll('.journey-link').forEach(link=>link.classList.toggle('active',link.dataset.scroll===id));document.querySelectorAll('.main-nav a').forEach(link=>link.classList.toggle('active',link.getAttribute('href')==='#'+id));const hint=$('journeyHint');if(hint){const steps={inicio:'Etapa 1 de 4 · Escolha um perfil e entenda a visão geral.',laboratorio:'Etapa 2 de 4 · Provoque eventos e acompanhe validações e reconciliação.',dados:'Etapa 3 de 4 · Pesquise movimentações e confira os registros de origem.',glossario:'Etapa 4 de 4 · Consulte o significado dos termos usados no extrato.'};hint.textContent=steps[id]||hint.textContent;}},{rootMargin:'-18% 0px -62% 0px',threshold:[0,.15,.35,.6]});observedSections.forEach(section=>observer.observe(section));}
 
+ document.querySelectorAll('[data-chart-mode]').forEach(button=>button.addEventListener('click',()=>{
+  chartMode=button.dataset.chartMode;
+  const profile=DATA?.investors?.[selected];if(profile)renderChart(profile);
+  const messages={balance:'O gráfico mostra o patrimônio acumulado ao longo dos meses.',contributions:'O gráfico mostra os depósitos feitos em cada mês.',result:'O gráfico mostra o resultado mensal do investimento, sem somar depósitos e retiradas.'};
+  setGuideMessage(messages[chartMode],false,'explicando');
+ }));
  $('monthSearch')?.addEventListener('input',e=>{monthQuery=e.target.value.trim().toLowerCase();applyHistoryFilters();if(monthQuery)setGuideMessage('Estou filtrando os meses que correspondem a “'+e.target.value.trim()+'”. Apague a busca para voltar a ver os 12 meses.',false,'pensando')});
  $('recordTypeFilter')?.addEventListener('change',e=>{recordType=e.target.value;showAll=true;$('showAllRecords').textContent='Ver menos ›';applyHistoryFilters();const labels={todos:'todos os tipos',aporte:'depósitos',resgate:'retiradas',taxa:'taxas'};setGuideMessage('Exibindo '+labels[recordType]+'. Você pode combinar esse filtro com a busca por ID ou data.',false,'prancheta')});
  $('recordsSearch')?.addEventListener('input',e=>{recordQuery=e.target.value.trim().toLowerCase();applyHistoryFilters();if(recordQuery){const count=ALL_RECORDS.filter(r=>r.perfil===DATA.investors[selected].id&&(r.id+' '+r.data+' '+r.tipo).toLowerCase().includes(recordQuery)).length;setGuideMessage(count?'Encontrei '+count+' registro(s) para “'+e.target.value.trim()+'”. Confira os IDs, as datas e os valores na tabela.':'Não encontrei registros com esse termo. Tente buscar pelo ID, pela data ou pelo tipo de movimentação.',false,count?'prancheta':'pensando')}});
