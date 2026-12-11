@@ -89,6 +89,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
  .content-grid{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)}
  .metric-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
+@media(max-width:1050px){
+ .content-grid{grid-template-columns:minmax(0,1fr)}
+ .chart-panel{min-height:0}
+ .chart-wrap{min-height:250px}
+}
 @media(max-width:850px){
  main{padding:14px 20px 34px}
  .topbar{grid-template-columns:130px minmax(0,1fr);padding:9px 20px}
