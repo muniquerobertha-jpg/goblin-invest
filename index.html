@@ -9,6 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="static/style.css">
 <link rel="stylesheet" href="static/simulator.css">
+<link rel="stylesheet" href="static/refinement.css">
 </head>
 <body>
 <div class="app-shell">
@@ -23,7 +24,7 @@
 <a class="active" href="#inicio">Extrato</a><a href="#comparar">Comparar</a><a href="#simulador">Simular</a><a href="#laboratorio">Laboratório</a><a href="#dados">Dados</a><a href="#glossario">Glossário</a><a href="#sobre">Sobre</a>
 </nav>
 </header>
-<main id="inicio"><div class="journey-bar"><div><span class="journey-step">SUA JORNADA</span><strong>Do saldo à explicação, sem complicação.</strong></div><div class="journey-actions"><button class="journey-link active" data-scroll="inicio">Visão geral</button><button class="journey-link" data-scroll="dados">Movimentações</button><button class="journey-link" data-scroll="laboratorio">Laboratório</button><button class="journey-link" data-scroll="glossario">Aprenda</button><button class="journey-tour" id="startLinaTour" type="button">Conhecer com Lina</button></div></div><p class="journey-hint" id="journeyHint">Etapa 1 de 3 · Escolha um perfil para começar. Depois, explore o resumo mensal e consulte os registros de origem.</p>
+<main id="inicio"><div class="journey-bar"><div class="journey-intro"><span class="journey-step">SUA JORNADA</span><strong>Do saldo à explicação, sem complicação.</strong></div><div class="journey-actions"><button class="journey-link active" data-scroll="inicio"><span>01</span> Visão geral</button><button class="journey-link" data-scroll="dados"><span>02</span> Movimentações</button><button class="journey-link" data-scroll="laboratorio"><span>03</span> Laboratório</button><button class="journey-link" data-scroll="glossario"><span>04</span> Aprenda</button><button class="journey-tour" id="startLinaTour" type="button">Conhecer com Lina <span aria-hidden="true">↗</span></button></div></div><p class="journey-hint" id="journeyHint">Etapa 1 de 3 · Escolha um perfil para começar. Depois, explore o resumo mensal e consulte os registros de origem.</p>
 <section class="profile-bar" id="perfis">
 <div class="opening-card"><span class="opening-icon" aria-hidden="true"><svg viewBox="0 0 48 48" role="img"><path d="M8 13.5A4.5 4.5 0 0 1 12.5 9H39v6H12.5A4.5 4.5 0 0 0 8 19.5v-6Z" fill="currentColor"/><rect x="7" y="14" width="34" height="27" rx="5" fill="#ffd900" stroke="#171717" stroke-width="2.5"/><path d="M29 22h12v11H29a5.5 5.5 0 0 1 0-11Z" fill="#fff" stroke="#171717" stroke-width="2.5"/><circle cx="31" cy="27.5" r="1.6" fill="#171717"/></svg></span><div><small>Dinheiro no começo</small><strong id="openingBalance">Carregando...</strong></div></div>
 <div class="choose-label">Escolha um investidor:</div>

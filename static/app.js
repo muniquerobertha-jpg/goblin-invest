@@ -414,8 +414,9 @@ function initGuidedExperience(){
  $('recordsSearch')?.addEventListener('input',e=>{recordQuery=e.target.value.trim().toLowerCase();applyHistoryFilters();if(recordQuery){const count=ALL_RECORDS.filter(r=>r.perfil===DATA.investors[selected].id&&(r.id+' '+r.data+' '+r.tipo).toLowerCase().includes(recordQuery)).length;setGuideMessage(count?'Encontrei '+count+' registro(s) para “'+e.target.value.trim()+'”. Confira os IDs, as datas e os valores na tabela.':'Não encontrei registros com esse termo. Tente buscar pelo ID, pela data ou pelo tipo de movimentação.',false,count?'prancheta':'pensando')}});
  document.body.classList.add('welcome-open');
  document.querySelectorAll('[data-scroll]').forEach(b=>b.addEventListener('click',()=>{const target=$(b.dataset.scroll);if(target)target.scrollIntoView({behavior:'smooth',block:'start'});document.querySelectorAll('.journey-link').forEach(x=>x.classList.toggle('active',x===b));}));
- const url='https://goblin-invest.vercel.app';
+ const url=window.location.origin;
  const qr=$('shareQr');if(qr)qr.src='https://api.qrserver.com/v1/create-qr-code/?size=260x260&margin=8&data='+encodeURIComponent(url);
+ const qrLabel=document.querySelector('.qr-url');if(qrLabel)qrLabel.textContent=new URL(url).host;
  const panel=$('guidePanel'),launcher=$('guideLauncher');
  $('startLinaTour')?.addEventListener('click',startLinaTour);
  $('guideTourNext')?.addEventListener('click',advanceLinaTour);
