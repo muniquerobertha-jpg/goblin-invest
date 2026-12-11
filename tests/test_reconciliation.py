@@ -99,4 +99,24 @@ class TestGoblinInvest(unittest.TestCase):
     for evidence_id in expected:
      self.assertIn(evidence_id,market)
 
+ def test_market_bridge_decomposition_matches_market_quotes(self):
+  with (ROOT/'data/mercado.csv').open(encoding='utf-8-sig',newline='') as f:
+   market={r['mes']:r for r in csv.DictReader(f)}
+  for profile in self.data['investors']:
+   for index,month in enumerate(profile['monthly']):
+    if index==0:
+     self.assertAlmostEqual(month['asset_effect'],0,places=2)
+     self.assertAlmostEqual(month['fx_effect'],0,places=2)
+     continue
+    previous=market[profile['monthly'][index-1]['month']]
+    current=market[month['month']]
+    previous_fx=float(previous['cambio_brl_por_usd'])
+    current_fx=float(current['cambio_brl_por_usd'])
+    previous_price=float(previous['preco_ativo_usd'])
+    current_price=float(current['preco_ativo_usd'])
+    expected_asset=month['units_open']*(current_price-previous_price)*previous_fx
+    expected_fx=month['units_open']*current_price*(current_fx-previous_fx)
+    self.assertAlmostEqual(month['asset_effect'],expected_asset,places=2)
+    self.assertAlmostEqual(month['fx_effect'],expected_fx,places=2)
+
 if __name__=='__main__': unittest.main()
