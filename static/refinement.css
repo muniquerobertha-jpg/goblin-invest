@@ -194,3 +194,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .how-card>a:hover{background:var(--gi-yellow);color:#171717}
 @media(max-width:850px){.how-cards{grid-template-columns:1fr}.how-card{grid-template-columns:30px 1fr 24px}}
 @media(max-width:600px){.how-section{padding:16px 13px}.how-card{padding:12px}.main-nav a span{font-size:8px}}
+
+.hero-lina{background:transparent!important;color:#f0eddf!important;cursor:pointer;font-family:Manrope}
+.hero-lina:hover{background:#29271e!important}
+.product-hero-actions .hero-lina{min-width:0}
+@media(max-width:420px){.product-hero-actions .hero-lina{width:100%}}

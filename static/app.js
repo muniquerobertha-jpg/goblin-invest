@@ -401,6 +401,7 @@ function initGuidedExperience(){
  chart?.addEventListener('click',e=>{const point=e.target.closest('[data-month]');if(point)chooseChartMonth(point)});
  chart?.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-month]')){e.preventDefault();chooseChartMonth(e.target)}});
  const observedSections=['perfis','como-funciona','comparar','simulador','laboratorio','dados','glossario','sobre'].map(id=>$(id)).filter(Boolean);
+ document.querySelectorAll('.main-nav a').forEach(link=>link.addEventListener('click',()=>{document.querySelectorAll('.main-nav a').forEach(item=>item.classList.toggle('active',item===link));}));
  if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>{const visible=entries.filter(entry=>entry.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];if(!visible)return;const id=visible.target.id;document.querySelectorAll('.main-nav a').forEach(link=>link.classList.toggle('active',link.getAttribute('href')==='#'+id));},{rootMargin:'-18% 0px -62% 0px',threshold:[0,.15,.35,.6]});observedSections.forEach(section=>observer.observe(section));}
 
  document.querySelectorAll('[data-chart-mode]').forEach(button=>button.addEventListener('click',()=>{
