@@ -135,18 +135,20 @@ function initChartNavigation(){
   }
  });
 }
+let chartMode='balance';
 function renderChart(p){
- const data=p.monthly,svg=$('balanceChart');
- if(data.length!==12||data.some(m=>!Number.isFinite(m.closing))){svg.innerHTML='<text x="30" y="80">Não foi possível calcular: faltam dados.</text>';return;}
- const vals=data.map(m=>m.closing),min=Math.min(...vals,data[0].opening)*.96,max=Math.max(...vals,data[0].opening)*1.04,range=max-min||1;
- const x=i=>55+i*(660/11),y=v=>225-(v-min)/range*185;
- let grid='';for(let i=0;i<4;i++){const v=min+range*i/3,yy=y(v);grid+='<line x1="48" y1="'+yy+'" x2="730" y2="'+yy+'" stroke="#e9e9e9"/><text x="42" y="'+(yy+4)+'" text-anchor="end" fill="#777" font-size="10">'+Math.round(v/1000)+' mil</text>';}
- const line=data.map((m,i)=>(i?'L':'M')+x(i)+','+y(m.closing)).join(' ');
- const area=line+' L730,225 L55,225 Z';
- const dots=data.map((m,i)=>'<g class="balance-point-wrap"><circle class="balance-point" data-month="'+i+'" cx="'+x(i)+'" cy="'+y(m.closing)+'" r="5" fill="#fff" stroke="#171717" stroke-width="2.5" tabindex="0" role="button" aria-pressed="false" aria-label="Selecionar '+m.label+': '+money(m.closing)+'"><title>'+m.label+': '+money(m.closing)+' · selecione para abrir o resumo</title></circle><text x="'+x(i)+'" y="252" text-anchor="middle" fill="#555" font-size="10">'+m.label.split('/')[0]+'</text></g>').join('');
- svg.innerHTML='<defs><linearGradient id="balanceArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd900" stop-opacity=".27"/><stop offset="1" stop-color="#ffd900" stop-opacity="0"/></linearGradient></defs><title id="chartTitle">Saldo de '+p.name+' ao longo de 12 meses</title><desc id="chartDesc">Saldo inicial '+money(data[0].opening)+' e saldos finais mensais. O saldo inclui aportes, retiradas, efeitos de mercado e taxas; não representa rentabilidade.</desc>'+grid+'<line x1="48" y1="'+y(data[0].opening)+'" x2="730" y2="'+y(data[0].opening)+'" stroke="#888" stroke-dasharray="5 5"/><path d="'+area+'" fill="url(#balanceArea)"/><path class="balance-line" d="'+line+'" fill="none" stroke="#171717" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/>'+dots;
- $('chartAlt').textContent='Começou com '+money(data[0].opening)+' e terminou com '+money(data[11].closing)+'. Selecione qualquer ponto para consultar o resumo daquele mês. O saldo não representa rentabilidade.';
+ const data=p.monthly,svg=$('balanceChart'),keys={balance:'closing',contributions:'contributions',result:'market_result'},key=keys[chartMode]||'closing';
+ if(data.length!==12||data.some(m=>!Number.isFinite(m[key]))){svg.innerHTML='<text x="30" y="80">Não foi possível calcular: faltam dados.</text>';return;}
+ const values=data.map(m=>Number(m[key])),base=chartMode==='balance'?data[0].opening:0,min=Math.min(...values,base),max=Math.max(...values,base),pad=(max-min||1)*.12,lo=min-pad,hi=max+pad,range=hi-lo||1,x=i=>55+i*(660/11),y=v=>225-(v-lo)/range*185;
+ let grid='';for(let i=0;i<4;i++){const v=lo+range*i/3,yy=y(v);grid+='<line x1="48" y1="'+yy+'" x2="730" y2="'+yy+'" stroke="#e9e9e9"/><text x="42" y="'+(yy+4)+'" text-anchor="end" fill="#777" font-size="10">'+(Math.abs(v)>=1000?(v/1000).toFixed(0)+' mil':Math.round(v))+'</text>';}
+ const line=values.map((v,i)=>(i?'L':'M')+x(i)+','+y(v)).join(' '),area=line+' L730,225 L55,225 Z';
+ const dots=data.map((m,i)=>'<g><circle class="balance-point" data-month="'+i+'" cx="'+x(i)+'" cy="'+y(values[i])+'" r="5" fill="#fff" stroke="#171717" stroke-width="2.5" tabindex="0" role="button" aria-pressed="false" aria-label="Selecionar '+m.label+': '+money(values[i])+'"><title>'+m.label+': '+money(values[i])+'</title></circle><text x="'+x(i)+'" y="252" text-anchor="middle" fill="#555" font-size="10">'+m.label.split('/')[0]+'</text></g>').join('');
+ const labels={balance:'Saldo patrimonial',contributions:'Depósitos mensais',result:'Resultado de mercado'};
+ svg.innerHTML='<defs><linearGradient id="balanceArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd900" stop-opacity=".27"/><stop offset="1" stop-color="#ffd900" stop-opacity="0"/></linearGradient></defs><title>'+labels[chartMode]+' de '+p.name+'</title><desc>Gráfico interativo. Selecione um dos doze meses para atualizar o resumo mensal.</desc>'+grid+(chartMode==='balance'?'<line x1="48" y1="'+y(base)+'" x2="730" y2="'+y(base)+'" stroke="#888" stroke-dasharray="5 5"/>':'')+'<path d="'+area+'" fill="url(#balanceArea)"/><path class="balance-line" d="'+line+'" fill="none" stroke="#171717" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/>'+dots;
+ $('chartAlt').textContent=labels[chartMode]+'. Selecione um ponto para consultar o mês. Valores demonstrativos, não representam recomendação.';
+ document.querySelectorAll('[data-chart-mode]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.chartMode===chartMode)));
 }
+
 function linaObserveMonth(p,m,isConsistent){
  const context=$('guideContext'),hint=$('guideLauncherHint'),widget=$('guideWidget');
  let message='',label='Sua guia no Goblin Invest',pose='explicando',state='neutral';
