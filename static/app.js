@@ -15,7 +15,8 @@ function initWelcomeScreen(){
   const topbar=document.querySelector('.topbar');
   if(topbar)topbar.scrollIntoView({behavior:'auto',block:'start'});
   if(typeof setGuideMessage==='function'){
-   setGuideMessage('A Lina está disponível se você quiser ajuda para entender o extrato. Selecione o ícone no canto da tela quando precisar.',false,'ola');
+   setGuideMessage('Vamos começar juntos. Eu vou orientar sua leitura e aparecer quando houver algo importante para explicar.',true,'ola');
+   startLinaTour();
   }
  });
 }
@@ -361,6 +362,9 @@ function downloadPdf(){
 function setGuideMessage(message,open=false,pose='explicando'){
  const node=$('guideMessage'),panel=$('guidePanel'),launcher=$('guideLauncher');
  if(node)node.textContent=message;
+ const inlineMessage=$('linaInlineMessage'),inlineCard=$('linaInlineInsight');
+ if(inlineMessage)inlineMessage.textContent=message;
+ if(inlineCard){inlineCard.dataset.state=pose;const inlineAvatar=inlineCard.querySelector('img');if(inlineAvatar)inlineAvatar.src='static/lina/'+pose+'.webp';}
  const avatar=$('guideAvatar'),poseImage=$('guidePose'),panelAvatar=$('guidePanelAvatar');
  const src='static/lina/'+pose+'.webp';if(avatar)avatar.src=src;if(poseImage)poseImage.src=src;if(panelAvatar)panelAvatar.src=src;
  if(open&&panel&&launcher){panel.hidden=false;launcher.setAttribute('aria-expanded','true');}
