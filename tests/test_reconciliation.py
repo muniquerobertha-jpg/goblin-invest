@@ -119,4 +119,31 @@ class TestGoblinInvest(unittest.TestCase):
     self.assertAlmostEqual(month['asset_effect'],expected_asset,places=2)
     self.assertAlmostEqual(month['fx_effect'],expected_fx,places=2)
 
+ def test_each_cash_movement_matches_quantity_price_and_fx(self):
+  for row in self.moves:
+   if row['tipo'] not in ('aporte','resgate'): continue
+   expected=float(row['quantidade'])*float(row['preco_unitario'])*float(row['cambio_aplicado'])
+   self.assertAlmostEqual(float(row['valor_brl']),expected,places=2,msg=row['id'])
+ def test_units_open_match_previous_month_closing(self):
+  for profile in self.data['investors']:
+   for previous,current in zip(profile['monthly'],profile['monthly'][1:]):
+    self.assertAlmostEqual(previous['units_close'],current['units_open'],places=6,msg=f"{profile['id']} {current['month']}")
+ def test_monthly_cash_totals_are_rebuilt_from_exact_profile_and_month(self):
+  for profile in self.data['investors']:
+   for month in profile['monthly']:
+    rows=[r for r in self.moves if r['perfil']==profile['id'] and r['data'][:7]==month['month']]
+    self.assertAlmostEqual(sum(float(r['valor_brl']) for r in rows if r['tipo']=='aporte'),month['contributions'],places=2)
+    self.assertAlmostEqual(sum(float(r['valor_brl']) for r in rows if r['tipo']=='resgate'),month['withdrawals'],places=2)
+    self.assertAlmostEqual(sum(float(r['tarifa']) for r in rows if r['tipo']=='taxa'),month['fees'],places=2)
+ def test_market_price_and_fx_evidence_are_present_for_all_months(self):
+  with (ROOT/'data/mercado.csv').open(encoding='utf-8-sig',newline='') as f:
+   market=list(csv.DictReader(f))
+  by_month={r['mes']:r for r in market}
+  self.assertEqual(len(by_month),12)
+  for profile in self.data['investors']:
+   for month in profile['monthly']:
+    current=by_month[month['month']]
+    self.assertGreater(float(current['preco_ativo_usd']),0)
+    self.assertGreater(float(current['cambio_brl_por_usd']),0)
+
 if __name__=='__main__': unittest.main()
