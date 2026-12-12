@@ -10,6 +10,7 @@ class TestSiteIntegrity(unittest.TestCase):
         cls.html = (ROOT / "index.html").read_text(encoding="utf-8")
         cls.js = (ROOT / "static/app.js").read_text(encoding="utf-8")
         cls.css = (ROOT / "static/style.css").read_text(encoding="utf-8")
+        cls.lab = (ROOT / "static/lab.js").read_text(encoding="utf-8")
 
     def test_all_internal_navigation_targets_exist(self):
         targets = set(re.findall(r'href="#([^"]+)"', self.html))
