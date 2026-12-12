@@ -52,3 +52,45 @@ class TestSiteIntegrity(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+    def test_simulator_controls_are_wired_to_live_calculation(self):
+        simulator = (ROOT / "static/simulator.js").read_text(encoding="utf-8")
+        for control in ("simInitial", "simMonthly", "simYears", "simRate"):
+            self.assertIn(f'id="{control}"', self.html)
+            self.assertIn(f"$('{control}').addEventListener('input',update)", simulator)
+        for control in ("simSaveScenario", "simAskLina", "simScenarios", "simFutureValue"):
+            self.assertIn(f'id="{control}"', self.html)
+            self.assertIn(control, simulator)
+        for preset in ("cautious", "middle", "growth"):
+            self.assertIn(f'data-sim-preset="{preset}"', self.html)
+            self.assertIn(preset, simulator)
+
+    def test_event_lab_exposes_and_handles_all_demo_scenarios(self):
+        events = ("deposit", "withdraw", "market", "fee", "duplicate", "mismatch", "outorder", "network")
+        for event in events:
+            self.assertIn(f'data-lab-event="{event}"', self.html)
+            self.assertIn(f"{event}:", self.lab)
+        for element_id in ("labBalance", "labReceived", "labApplied", "labDuplicates",
+                           "labPending", "labDecisionTitle", "labDecisionText",
+                           "labTimeline", "labReset", "labAuditSearch"):
+            self.assertIn(f'id="{element_id}"', self.html)
+            self.assertIn(element_id, self.lab)
+
+    def test_record_and_market_detail_dialogs_have_close_and_audit_controls(self):
+        for element_id in ("recordDetailModal", "recordDetailClose", "recordDetailCopy",
+                           "recordDetailMonthLink", "recordAuditTimeline",
+                           "marketDetailModal", "marketDetailClose", "marketDetailCopy"):
+            self.assertIn(f'id="{element_id}"', self.html)
+        for dialog_id in ("recordDetailModal", "marketDetailModal", "summaryModal"):
+            start = self.html.index(f'id="{dialog_id}"')
+            fragment = self.html[start:start + 1800]
+            self.assertIn('role="dialog"', fragment)
+            self.assertIn('aria-modal="true"', fragment)
+
+    def test_download_and_month_navigation_controls_are_connected(self):
+        for element_id in ("downloadCsv", "downloadPdf", "previousMonth", "nextMonth",
+                           "monthSelect", "recordRows", "monthEvidence"):
+            self.assertIn(f'id="{element_id}"', self.html)
+        for handler in ("downloadCsv", "downloadPdf", "previousMonth", "nextMonth",
+                        "recordRows", "monthEvidence"):
+            self.assertIn(handler, self.js)
