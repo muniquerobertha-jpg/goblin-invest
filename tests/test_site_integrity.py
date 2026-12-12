@@ -94,3 +94,6 @@ if __name__ == "__main__":
         for handler in ("downloadCsv", "downloadPdf", "previousMonth", "nextMonth",
                         "recordRows", "monthEvidence"):
             self.assertIn(handler, self.js)
+
+    def test_event_audit_timeline_keeps_immutable_state_snapshots(self):
+        self.assertIn("function addLog(e){timeline.unshift({...e});", self.lab)
