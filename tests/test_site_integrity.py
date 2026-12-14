@@ -50,8 +50,6 @@ class TestSiteIntegrity(unittest.TestCase):
         self.assertIn(":focus-visible", self.css)
         self.assertIn("prefers-reduced-motion", self.css)
 
-if __name__ == "__main__":
-    unittest.main()
 
     def test_simulator_controls_are_wired_to_live_calculation(self):
         simulator = (ROOT / "static/simulator.js").read_text(encoding="utf-8")
@@ -97,3 +95,6 @@ if __name__ == "__main__":
 
     def test_event_audit_timeline_keeps_immutable_state_snapshots(self):
         self.assertIn("function addLog(e){timeline.unshift({...e});", self.lab)
+
+if __name__ == "__main__":
+    unittest.main()
