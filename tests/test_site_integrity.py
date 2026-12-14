@@ -98,5 +98,25 @@ class TestSiteIntegrity(unittest.TestCase):
     def test_event_audit_timeline_keeps_immutable_state_snapshots(self):
         self.assertIn("function addLog(e){timeline.unshift({...e});", self.lab)
 
+
+    def test_responsive_layout_has_mobile_breakpoints_for_core_sections(self):
+        for stylesheet in (self.css, (ROOT / "static/simulator.css").read_text(encoding="utf-8"),
+                           (ROOT / "static/refinement.css").read_text(encoding="utf-8")):
+            self.assertIn("@media(max-width:760px)", stylesheet)
+        self.assertIn(".simulator-layout{grid-template-columns:1fr}", (ROOT / "static/simulator.css").read_text(encoding="utf-8"))
+        self.assertIn(".product-hero{grid-template-columns:minmax(0,1fr)", (ROOT / "static/refinement.css").read_text(encoding="utf-8"))
+        self.assertIn(".table-scroll", self.css)
+        self.assertIn("overflow-x:auto", self.css)
+
+    def test_simulator_range_controls_have_associated_labels(self):
+        for control in ("simInitial", "simMonthly", "simYears", "simRate"):
+            self.assertRegex(self.html, rf'<label for="{control}">[^<]+</label>')
+            self.assertRegex(self.html, rf'<input id="{control}" type="range"')
+
+    def test_search_controls_have_accessible_names(self):
+        self.assertIn('<label>Buscar mês <input id="monthSearch"', self.html)
+        self.assertIn('<label>Buscar registro <input id="recordsSearch"', self.html)
+        self.assertIn('class="sr-only">Buscar evento por ID ou descrição</span><input id="labAuditSearch"', self.html)
+
 if __name__ == "__main__":
     unittest.main()
