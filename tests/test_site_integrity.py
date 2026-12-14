@@ -55,7 +55,9 @@ class TestSiteIntegrity(unittest.TestCase):
         simulator = (ROOT / "static/simulator.js").read_text(encoding="utf-8")
         for control in ("simInitial", "simMonthly", "simYears", "simRate"):
             self.assertIn(f'id="{control}"', self.html)
-            self.assertIn(f"$('{control}').addEventListener('input',update)", simulator)
+            self.assertIn(control, simulator)
+        self.assertIn("const fields=['simInitial','simMonthly','simYears','simRate'];", simulator)
+        self.assertIn("fields.forEach(id=>$(id).addEventListener('input',update));", simulator)
         for control in ("simSaveScenario", "simAskLina", "simScenarios", "simFutureValue"):
             self.assertIn(f'id="{control}"', self.html)
             self.assertIn(control, simulator)
