@@ -6,12 +6,25 @@ function initWelcomeScreen(){
  const welcome=document.getElementById('welcomeScreen');
  const start=document.getElementById('startExperience');
  if(!welcome||!start)return;
+ // O diálogo inicial recebe foco e mantém a navegação por teclado dentro dele.
+ start.focus();
+ welcome.addEventListener('keydown',event=>{
+  if(event.key==='Tab'){
+   event.preventDefault();
+   start.focus();
+  }
+ });
  start.addEventListener('click',event=>{
   event.preventDefault();
   welcome.classList.add('is-hidden');
   welcome.setAttribute('aria-hidden','true');
   welcome.setAttribute('inert','');
   document.body.classList.remove('welcome-open');
+  const main=document.querySelector('main');
+  if(main){
+   main.setAttribute('tabindex','-1');
+   main.focus({preventScroll:true});
+  }
   const topbar=document.querySelector('.topbar');
   if(topbar)topbar.scrollIntoView({behavior:'auto',block:'start'});
   // A Lina só aparece quando a pessoa escolhe abrir o assistente ou iniciar o tour.
