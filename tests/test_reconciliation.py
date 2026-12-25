@@ -152,8 +152,12 @@ class TestGoblinInvest(unittest.TestCase):
   for row in self.moves:
    self.assertIn(row['perfil'],profile_ids,msg=row['id'])
    self.assertIn(row['data'][:7],months,msg=row['id'])
-   self.assertRegex(row['data'],r'^\\d{4}-\\d{2}-\\d{2}
-,msg=row['id'])
+   parts=row['data'].split('-')
+   self.assertEqual(len(parts),3,msg=row['id'])
+   self.assertTrue(all(part.isdigit() for part in parts),msg=row['id'])
+   self.assertEqual(len(parts[0]),4,msg=row['id'])
+   self.assertEqual(len(parts[1]),2,msg=row['id'])
+   self.assertEqual(len(parts[2]),2,msg=row['id'])
 
  def test_movement_type_currency_and_fee_rules(self):
   for row in self.moves:
@@ -175,8 +179,7 @@ class TestGoblinInvest(unittest.TestCase):
   self.assertEqual(len(months),len(set(months)))
   self.assertEqual(months,sorted(months))
   for row in rows:
-   self.assertRegex(row['id'],rf'^MKT-{row["mes"]}
-)
+   self.assertEqual(row['id'],'MKT-'+row['mes'])
    self.assertGreater(float(row['preco_ativo_usd']),0)
    self.assertGreater(float(row['cambio_brl_por_usd']),0)
 
