@@ -344,7 +344,7 @@ function downloadCsv(){
  const p=DATA.investors[selected],rows=ALL_RECORDS.filter(r=>r.perfil===p.id);
  if(!rows.length){alert('Não há movimentações para exportar neste perfil.');return}
  const headers=Object.keys(rows[0]),quote=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
- const csv=[headers.map(quote).join(','),...rows.map(r=>headers.map(h=>quote(r[h])).join(','))].join('\\r\\n');
+ const csv=[headers.map(quote).join(','),...rows.map(r=>headers.map(h=>quote(r[h])).join(','))].join('\r\n');
  const blob=new Blob(['\uFEFF',csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),link=document.createElement('a');
  link.href=url;link.download='movimentos-'+p.id.toLowerCase()+'.csv';document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
