@@ -118,5 +118,20 @@ class TestSiteIntegrity(unittest.TestCase):
         self.assertIn('<label>Buscar registro <input id="recordsSearch"', self.html)
         self.assertIn('class="sr-only">Buscar evento por ID ou descrição</span><input id="labAuditSearch"', self.html)
 
+    def test_profile_switch_updates_all_profile_dependent_views(self):
+        self.assertIn('document.querySelectorAll(\'.investor-card\').forEach((b,j)=>b.setAttribute(\'aria-pressed\',String(i===j)))', self.js)
+        self.assertIn('renderMetrics(p);renderChart(p);', self.js)
+        self.assertIn('renderTable(p);renderRecords(p);', self.js)
+        self.assertIn('renderComparisonBars()', self.js)
+        self.assertIn('selectInvestor(i)', self.js)
+
+    def test_month_navigation_keeps_summary_chart_and_controls_in_sync(self):
+        self.assertIn('function moveMonth(delta)', self.js)
+        self.assertIn('renderMonth(DATA.investors[selected],next);syncMonthNavigation();', self.js)
+        self.assertIn("point.classList.toggle('is-selected',Number(point.dataset.month)===i)", self.js)
+        self.assertIn("point.setAttribute('aria-pressed',String(Number(point.dataset.month)===i))", self.js)
+        self.assertIn("prev.disabled=index<=0;next.disabled=index>=last;", self.js)
+        self.assertIn("renderMonth(p,Number(e.target.value))", self.js)
+
 if __name__ == "__main__":
     unittest.main()
