@@ -199,3 +199,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .hero-lina:hover{background:#29271e!important}
 .product-hero-actions .hero-lina{min-width:0}
 @media(max-width:420px){.product-hero-actions .hero-lina{width:100%}}
+
+/* Acessibilidade: contraste AA e foco visível. */
+.evidence-link,.evidence-market-link,.record-detail-trigger{color:#f4df6a!important}
+#monthCount,#recordsCount{color:#c4c4c4!important}
+.table-scroll{outline-offset:3px}.table-scroll:focus-visible{outline:2px solid #ffd900}
+:focus-visible{outline:2px solid #ffd900!important;outline-offset:3px}
