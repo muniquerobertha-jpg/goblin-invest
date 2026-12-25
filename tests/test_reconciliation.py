@@ -146,4 +146,38 @@ class TestGoblinInvest(unittest.TestCase):
     self.assertGreater(float(current['preco_ativo_usd']),0)
     self.assertGreater(float(current['cambio_brl_por_usd']),0)
 
+ def test_movements_reference_known_profiles_and_months(self):
+  profile_ids={p['id'] for p in self.data['investors']}
+  months={m['month'] for p in self.data['investors'] for m in p['monthly']}
+  for row in self.moves:
+   self.assertIn(row['perfil'],profile_ids,msg=row['id'])
+   self.assertIn(row['data'][:7],months,msg=row['id'])
+   self.assertRegex(row['data'],r'^\\d{4}-\\d{2}-\\d{2}
+,msg=row['id'])
+
+ def test_movement_type_currency_and_fee_rules(self):
+  for row in self.moves:
+   if row['tipo'] in ('aporte','resgate'):
+    self.assertEqual(row['moeda'],'USD',msg=row['id'])
+    self.assertAlmostEqual(float(row['tarifa']),0,places=2,msg=row['id'])
+    self.assertGreater(float(row['quantidade']),0,msg=row['id'])
+   elif row['tipo']=='taxa':
+    self.assertEqual(row['moeda'],'BRL',msg=row['id'])
+    self.assertAlmostEqual(float(row['cambio_aplicado']),1,places=6,msg=row['id'])
+    self.assertAlmostEqual(float(row['valor_brl']),float(row['tarifa']),places=2,msg=row['id'])
+   else:
+    self.fail(f"Tipo de movimentação desconhecido: {row['tipo']}")
+
+ def test_market_months_are_unique_ordered_and_positive(self):
+  with (ROOT/'data/mercado.csv').open(encoding='utf-8-sig',newline='') as f:
+   rows=list(csv.DictReader(f))
+  months=[r['mes'] for r in rows]
+  self.assertEqual(len(months),len(set(months)))
+  self.assertEqual(months,sorted(months))
+  for row in rows:
+   self.assertRegex(row['id'],rf'^MKT-{row["mes"]}
+)
+   self.assertGreater(float(row['preco_ativo_usd']),0)
+   self.assertGreater(float(row['cambio_brl_por_usd']),0)
+
 if __name__=='__main__': unittest.main()
